@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+{% block title %}The Model — SentiPH{% endblock %}
+{% block content %}
+<div class="page-header">
+  <h1>🤖 The Model</h1>
+  <p>How our AI actually works — explained in plain English. No data science background needed!</p>
+</div>
+
+<div class="model-wrap">
+  <div class="section-tag">🧠 How it works</div>
+  <h2 style="font-family:var(--font); font-size:28px; font-weight:800; margin-bottom:8px;">Two models working together</h2>
+  <p class="muted">Instead of relying on just one approach, SentiPH combines two different techniques — then lets them vote on the final answer. This is called a <strong>hybrid ensemble</strong>.</p>
+
+  <div class="model-grid" style="margin-top:28px;">
+    <div class="model-block" style="border-top: 4px solid var(--green);">
+      <h3>🟢 VADER</h3>
+      <span class="tag">Rule-based</span>
+      <span class="tag">No training needed</span>
+      <p style="margin-top:14px;">
+        VADER works like a really smart dictionary. It has a list of ~7,500 words, and each word has a score — for example, "amazing" scores very positive, while "terrible" scores very negative.
+      </p>
+      <p style="margin-top:10px;">
+        It also understands things like ALL CAPS ("AMAZING" is stronger than "amazing"), exclamation marks (!!!), and negations ("not bad" is actually positive).
+      </p>
+      <p style="margin-top:10px;">
+        It gives a final score from <strong>-1.0</strong> (very negative) to <strong>+1.0</strong> (very positive).
+      </p>
+    </div>
+
+    <div class="model-block" style="border-top: 4px solid var(--blue);">
+      <h3>🔵 Naive Bayes</h3>
+      <span class="tag">Machine Learning</span>
+      <span class="tag">Trained on 1,497 reviews</span>
+      <p style="margin-top:14px;">
+        Naive Bayes is like a student that studied thousands of reviews. It learned patterns — like "crash" and "can't open" almost always appear in negative reviews, while "fast" and "reliable" usually appear in positive ones.
+      </p>
+      <p style="margin-top:10px;">
+        When it sees a new review, it asks: <em>"Based on these words, what's the probability this is positive, neutral, or negative?"</em> — and picks the highest probability.
+      </p>
+    </div>
+
+    <div class="model-block" style="grid-column: span 2; border-top: 4px solid var(--accent);">
+      <h3>🟠 Hybrid Ensemble — The Final Vote</h3>
+      <span class="tag">Manual ensemble</span>
+      <span class="tag">Weighted voting</span>
+      <p style="margin-top:14px;">
+        Both models give their prediction. If they agree — great, that's the answer! If they disagree, the model with the better track record gets more say. Since Naive Bayes scored 81.33% accuracy vs VADER's 68.67%, NB carries more weight (54% vs 46%).
+      </p>
+      <div style="margin-top:20px; display:grid; grid-template-columns:repeat(3,1fr); gap:16px; text-align:center;">
+        <div style="background:var(--green-l); border-radius:var(--r2); padding:16px;">
+          <div style="font-size:24px; margin-bottom:6px;">🤝</div>
+          <strong style="font-size:14px;">Both agree</strong>
+          <p style="font-size:13px; color:var(--text2); margin-top:6px;">Easy! That label is the final answer.</p>
+        </div>
+        <div style="background:var(--yellow-l); border-radius:var(--r2); padding:16px;">
+          <div style="font-size:24px; margin-bottom:6px;">⚡</div>
+          <strong style="font-size:14px;">They disagree</strong>
+          <p style="font-size:13px; color:var(--text2); margin-top:6px;">The model with the higher weight wins.</p>
+        </div>
+        <div style="background:var(--accent-l); border-radius:var(--r2); padding:16px;">
+          <div style="font-size:24px; margin-bottom:6px;">🏆</div>
+          <strong style="font-size:14px;">Final answer</strong>
+          <p style="font-size:13px; color:var(--text2); margin-top:6px;">Positive, Neutral, or Negative.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <div class="section-tag">📏 How we measured accuracy</div>
+  <h2 style="font-family:var(--font); font-size:28px; font-weight:800; margin-bottom:8px;">What do all those numbers mean?</h2>
+
+  <div class="model-grid">
+    <div class="model-block">
+      <h3>The metrics explained</h3>
+      <div class="metric-row"><span class="k">Accuracy</span>       <span class="v">How often it's correct overall</span></div>
+      <div class="metric-row"><span class="k">Precision</span>      <span class="v">When it says "positive", how often is it right?</span></div>
+      <div class="metric-row"><span class="k">Recall</span>         <span class="v">Out of all real positives, how many did it catch?</span></div>
+      <div class="metric-row"><span class="k">F1-Score</span>       <span class="v">Balance between precision and recall</span></div>
+      <div class="metric-row"><span class="k">Cohen's Kappa</span>  <span class="v">Is it better than random guessing?</span></div>
+      <div class="metric-row"><span class="k">Confidence</span>    <span class="v">How sure is the model about each prediction?</span></div>
+    </div>
+
+    <div class="model-block">
+      <h3>Tools we used</h3>
+      <div class="metric-row"><span class="k">Scraping reviews</span>   <span class="v">google-play-scraper</span></div>
+      <div class="metric-row"><span class="k">VADER model</span>        <span class="v">vaderSentiment library</span></div>
+      <div class="metric-row"><span class="k">Naive Bayes model</span>  <span class="v">scikit-learn</span></div>
+      <div class="metric-row"><span class="k">Text processing</span>    <span class="v">TF-IDF (sklearn)</span></div>
+      <div class="metric-row"><span class="k">Web application</span>    <span class="v">Python Flask</span></div>
+      <div class="metric-row"><span class="k">Charts</span>             <span class="v">Chart.js</span></div>
+    </div>
+  </div>
+</div>
+{% endblock %}

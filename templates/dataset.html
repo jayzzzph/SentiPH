@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+{% block title %}Dataset — SentiPH{% endblock %}
+{% block content %}
+<div class="page-header">
+  <h1>📂 The Dataset</h1>
+  <p>Where our data came from, what it looks like, and how we cleaned it up before training the model.</p>
+</div>
+
+<div class="dataset-wrap">
+  <div class="section-tag">📥 Where the data came from</div>
+  <h2 style="font-family:var(--font); font-size:28px; font-weight:800; margin-bottom:12px;">We scraped real Google Play reviews</h2>
+  <p class="muted">Using a Python tool called <strong>google-play-scraper</strong>, we automatically collected the newest English reviews from three popular Filipino apps — straight from the Google Play Store Philippines.</p>
+
+  <div style="margin-top:24px; display:flex; gap:12px; flex-wrap:wrap;">
+    <div class="app-pill"><span class="dot dot-gcash"></span>GCash</div>
+    <div class="app-pill"><span class="dot dot-maya"></span>Maya</div>
+    <div class="app-pill"><span class="dot dot-grab"></span>Grab</div>
+  </div>
+
+  <hr class="divider">
+
+  <div class="section-tag">📋 What the data looks like</div>
+  <h2 style="font-family:var(--font); font-size:28px; font-weight:800; margin-bottom:8px;">Each review has these details</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Column</th><th>What it means</th></tr></thead>
+      <tbody>
+        <tr><td><strong>app</strong></td><td>Which app the review is for (GCash, Maya, or Grab)</td></tr>
+        <tr><td><strong>user</strong></td><td>The Google Play username of the reviewer</td></tr>
+        <tr><td><strong>rating</strong></td><td>Star rating given (1 to 5 stars)</td></tr>
+        <tr><td><strong>review</strong></td><td>The actual text of the review</td></tr>
+        <tr><td><strong>date</strong></td><td>When the review was posted</td></tr>
+        <tr><td><strong>thumbs_up</strong></td><td>How many people found the review helpful</td></tr>
+        <tr><td><strong>review_clean</strong></td><td>The cleaned-up version of the review text (used for training)</td></tr>
+        <tr><td><strong>label</strong></td><td>The sentiment label — positive, neutral, or negative</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <hr class="divider">
+
+  <div class="section-tag">🧹 How we cleaned it</div>
+  <h2 style="font-family:var(--font); font-size:28px; font-weight:800; margin-bottom:8px;">6 steps to prepare the data</h2>
+  <div class="cards" style="margin-top:20px;">
+    <div class="card">
+      <div class="card-icon">1️⃣</div>
+      <h3>Remove duplicates</h3>
+      <p>If the same review appeared more than once, we kept only one copy so the model doesn't learn from the same thing twice.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">2️⃣</div>
+      <h3>Remove very short reviews</h3>
+      <p>Reviews with less than 3 words (like just "ok" or a single emoji) don't tell us much, so we removed them.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">3️⃣</div>
+      <h3>Clean the text</h3>
+      <p>We converted everything to lowercase and removed links and special characters — so the model focuses on the words, not the formatting.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">4️⃣</div>
+      <h3>Keep only English</h3>
+      <p>Our model works best with English text, so we used a language detector to filter out reviews in other languages.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">5️⃣</div>
+      <h3>Label each review</h3>
+      <p>We used the star rating to assign a sentiment label: 1–2 stars = negative, 3 stars = neutral, 4–5 stars = positive.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">6️⃣</div>
+      <h3>Split into training & test sets</h3>
+      <p>80% of reviews were used to train the model. The remaining 20% were saved to test how well it learned.</p>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <div class="section-tag">❓ Why does this matter?</div>
+  <h2 style="font-family:var(--font); font-size:28px; font-weight:800; margin-bottom:12px;">The real-world problem we're solving</h2>
+  <p class="muted" style="max-width:680px; line-height:1.8;">
+    Millions of Filipinos use GCash, Maya, and Grab every day. These apps get hundreds of new reviews every week — way too many for a person to read manually. SentiPH helps app developers automatically understand what users are saying, so they can fix problems faster and improve the experience for everyone.
+  </p>
+</div>
+{% endblock %}

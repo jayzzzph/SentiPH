@@ -1,0 +1,135 @@
+{% extends "base.html" %}
+{% block title %}Analyze — SentiPH{% endblock %}
+{% block content %}
+<div class="page-header">
+  <h1>🔍 Try the Analyzer</h1>
+  <p>Paste any app review below and our model will tell you if it's positive, neutral, or negative — with a full breakdown of how it decided.</p>
+</div>
+
+<div class="analyze-wrap">
+  <div>
+    <form method="POST" action="/analyze" class="analyze-form">
+      <div class="form-group">
+        <label>Which app is this review for?</label>
+        <select name="app_name">
+          <option value="GCash" {% if result and result.app_name == 'GCash' %}selected{% endif %}>💙 GCash</option>
+          <option value="Maya"  {% if result and result.app_name == 'Maya'  %}selected{% endif %}>💚 Maya</option>
+          <option value="Grab"  {% if result and result.app_name == 'Grab'  %}selected{% endif %}>🟢 Grab</option>
+          <option value="Other">Other</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Paste the review here</label>
+        <textarea name="review" id="review-input" placeholder="e.g. The app crashes every time I try to send money. So frustrating!" maxlength="1000">{% if result %}{{ result.review }}{% endif %}</textarea>
+        <div class="char-count"><span id="char-count">0</span> / 1000 characters</div>
+      </div>
+      <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center; font-size:16px;">
+        Analyze this review →
+      </button>
+    </form>
+
+    <div style="margin-top:28px;">
+      <p style="font-size:13px; font-weight:700; color:var(--text3); margin-bottom:10px; text-transform:uppercase; letter-spacing:1px;">Or try a sample 👇</p>
+      <div style="display:flex; flex-direction:column; gap:8px;">
+        <button class="sample-btn" onclick="setSample('The app is amazing! Super fast transactions and very reliable. 5 stars!')">😊 Positive review</button>
+        <button class="sample-btn" onclick="setSample('App is okay. Sometimes slow but works most of the time.')">😐 Neutral review</button>
+        <button class="sample-btn" onclick="setSample('This app is absolute garbage. It keeps crashing and I lost my money. Worst fintech app ever!')">😡 Negative review</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="result-panel">
+    {% if not result %}
+    <div class="result-empty">
+      <div class="icon">💬</div>
+      <p>Your result will show up here!</p>
+      <span>Type a review and hit Analyze</span>
+    </div>
+
+    {% else %}
+    <div class="fade-in">
+      <div class="verdict-card {{ result.label }}">
+        <div class="verdict-emoji">
+          {% if result.label == 'positive' %}😊
+          {% elif result.label == 'neutral' %}😐
+          {% else %}😞{% endif %}
+        </div>
+        <div class="verdict-label {{ result.label }}">{{ result.label }}</div>
+        <div class="verdict-meta">
+          App: <strong>{{ result.app_name }}</strong> &bull;
+          Confidence: <strong>{{ "%.1f"|format(result.confidence * 100) }}%</strong> &bull;
+          <span class="agree-badge {% if result.agreed %}yes{% else %}no{% endif %}">
+            {% if result.agreed %}✓ Both models agreed{% else %}⚡ Tiebreak was used{% endif %}
+          </span>
+        </div>
+      </div>
+
+      <div class="breakdown-card mt-16">
+        <h4>VADER — Word-based scores</h4>
+        {% for key, val in [('Positive', result.vader.pos), ('Neutral', result.vader.neu), ('Negative', result.vader.neg)] %}
+        <div class="score-row">
+          <span class="name">{{ key }}</span>
+          <div class="score-bar-bg">
+            <div class="score-bar" style="width:{{ val * 100 }}%;
+              background: {% if key == 'Positive' %}var(--green){% elif key == 'Neutral' %}var(--yellow){% else %}var(--red){% endif %};"></div>
+          </div>
+          <span class="score-val">{{ "%.3f"|format(val) }}</span>
+        </div>
+        {% endfor %}
+        <p style="font-size:13px; color:var(--text2); margin-top:10px;">
+          Overall score: <strong>{{ result.vader.compound }}</strong> → VADER says this is <strong>{{ result.vader.label }}</strong>
+        </p>
+      </div>
+
+      <div class="breakdown-card mt-16">
+        <h4>Naive Bayes — Learned probabilities</h4>
+        {% for label, prob in result.naive_bayes.probabilities.items() %}
+        <div class="score-row">
+          <span class="name">{{ label }}</span>
+          <div class="score-bar-bg">
+            <div class="score-bar" style="width:{{ prob * 100 }}%;
+              background: {% if label == 'positive' %}var(--green){% elif label == 'neutral' %}var(--yellow){% else %}var(--red){% endif %};"></div>
+          </div>
+          <span class="score-val">{{ "%.3f"|format(prob) }}</span>
+        </div>
+        {% endfor %}
+        <p style="font-size:13px; color:var(--text2); margin-top:10px;">
+          NB says this is <strong>{{ result.naive_bayes.label }}</strong>
+        </p>
+      </div>
+
+      <div class="breakdown-card mt-16">
+        <h4>How the final decision was made</h4>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; text-align:center;">
+          <div style="background:var(--bg3); border-radius:var(--r2); padding:16px;">
+            <div style="font-size:26px; font-weight:800; color:var(--accent);">{{ "%.0f"|format(result.weights.vader * 100) }}%</div>
+            <div style="font-size:12px; color:var(--text2); font-weight:700;">VADER's vote weight</div>
+          </div>
+          <div style="background:var(--bg3); border-radius:var(--r2); padding:16px;">
+            <div style="font-size:26px; font-weight:800; color:var(--blue);">{{ "%.0f"|format(result.weights.nb * 100) }}%</div>
+            <div style="font-size:12px; color:var(--text2); font-weight:700;">Naive Bayes vote weight</div>
+          </div>
+        </div>
+        <p style="font-size:13px; color:var(--text2); margin-top:12px; line-height:1.6;">
+          The model with the higher weight gets more say. If they disagree, the heavier model wins the tiebreak.
+        </p>
+      </div>
+
+      <div class="rec-card mt-16">
+        <h4>💡 What should the developer do?</h4>
+        <div class="rec-decision">{{ result.recommendation.icon }} {{ result.recommendation.decision }}</div>
+        <div class="rec-text">{{ result.recommendation.recommendation }}</div>
+      </div>
+    </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+const ta = document.getElementById('review-input');
+const cc = document.getElementById('char-count');
+if (ta) { cc.textContent = ta.value.length; ta.addEventListener('input', () => cc.textContent = ta.value.length); }
+function setSample(text) { if (ta) { ta.value = text; cc.textContent = text.length; } }
+</script>
+{% endblock %}

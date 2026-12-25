@@ -1,0 +1,16 @@
+# Private or raw data: never commit
+data/
+*.csv
+*.xlsx
+*.zip
+
+# Old Colab model files (replaced by model/sentiment_model.joblib)
+*.pkl
+
+# Local files
+.venv/
+venv/
+__pycache__/
+*.pyc
+.env
+.claude/

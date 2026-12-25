@@ -1,0 +1,206 @@
+{% extends "base.html" %}
+{% block title %}Results — SentiPH{% endblock %}
+{% block head %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+{% endblock %}
+{% block content %}
+<div class="page-header">
+  <h1>📊 Results & Charts</h1>
+  <p>Model performance metrics, sentiment distribution, and dataset visualizations.</p>
+</div>
+
+<div class="results-wrap">
+
+  <div class="section-tag">🏆 How accurate is the model?</div>
+  <h2 style="font-family:var(--font); font-size:28px; font-weight:800; margin-bottom:8px;">Model Performance</h2>
+  <p class="muted">The model was tested on 300 reviews not seen during training.</p>
+
+  <div class="stats" style="margin-top:24px;">
+    <div class="stat-card">
+      <div class="num" style="color:#2a9d5c;">68.67%</div>
+      <div class="label">VADER accuracy</div>
+    </div>
+    <div class="stat-card">
+      <div class="num" style="color:var(--blue);">81.33%</div>
+      <div class="label">Naive Bayes accuracy</div>
+    </div>
+    <div class="stat-card">
+      <div class="num" style="color:var(--accent);">81.33%</div>
+      <div class="label">Hybrid accuracy</div>
+    </div>
+    <div class="stat-card">
+      <div class="num" style="color:var(--yellow);">0.6293</div>
+      <div class="label">Cohen's Kappa</div>
+    </div>
+  </div>
+
+
+
+  <hr class="divider">
+
+  <div class="section-tag">🔢 Confidence level</div>
+  <h2 style="font-family:var(--font); font-size:28px; font-weight:800; margin-bottom:8px;">How confident is the model?</h2>
+  <p class="muted">Confidence shows how certain the model is about each prediction.</p>
+
+  <div class="model-grid" style="margin-top:20px;">
+    <div class="model-block">
+      <h3>Typical confidence ranges</h3>
+      <div class="metric-row"><span class="k">Negative predictions</span> <span class="v">85% – 99%</span></div>
+      <div class="metric-row"><span class="k">Positive predictions</span> <span class="v">60% – 95%</span></div>
+      <div class="metric-row"><span class="k">Neutral predictions</span>  <span class="v">Rarely predicted</span></div>
+      <div class="metric-row"><span class="k">Average confidence</span>   <span class="v">~87%</span></div>
+      <p style="font-size:13px; color:var(--text2); margin-top:14px; line-height:1.7;">The model is very confident about negative reviews because it saw the most examples of those during training (848 out of 1,497).</p>
+    </div>
+    <div class="model-block">
+      <h3>How confidence is calculated</h3>
+      <p style="font-size:14px; color:var(--text2); line-height:1.75;">Naive Bayes gives each review three probability scores — one for each sentiment. These three scores always add up to 100%. The confidence shown is simply the <strong>highest of the three scores</strong>.</p>
+      <div style="background:var(--bg3); border-radius:var(--r2); padding:14px; margin-top:14px; font-size:14px; color:var(--text2);">
+        Example: negative=87%, neutral=2%, positive=11% → Confidence = <strong>87%</strong> (Negative)
+      </div>
+      <p style="font-size:13px; color:var(--text2); margin-top:10px;">You can see live confidence for any review on the <a href="/analyze">Analyzer page →</a></p>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <div class="section-tag">📈 Charts</div>
+  <h2 style="font-family:var(--font); font-size:28px; font-weight:800; margin-bottom:8px;">Visual breakdown</h2>
+
+  <div class="chart-grid">
+    <div class="chart-card">
+      <h3>📊 Accuracy Comparison</h3>
+      <canvas id="accuracyChart" height="220"></canvas>
+    </div>
+    <div class="chart-card">
+      <h3>🥧 Overall Sentiment Split</h3>
+      <canvas id="sentimentPie" height="220"></canvas>
+    </div>
+    <div class="chart-card wide">
+      <h3>📱 Sentiment per App — GCash vs Maya vs Grab</h3>
+      <canvas id="appBar" height="200"></canvas>
+    </div>
+    <div class="chart-card">
+      <h3>🏷️ Label Distribution</h3>
+      <canvas id="ratingBar" height="220"></canvas>
+    </div>
+    <div class="chart-card">
+      <h3>🎯 Precision, Recall & F1 per Class</h3>
+      <canvas id="metricsBar" height="220"></canvas>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <div class="section-tag">📋 Detailed report</div>
+  <h2 style="font-family:var(--font); font-size:28px; font-weight:800; margin-bottom:8px;">Classification Report</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Sentiment</th><th>Precision</th><th>Recall</th><th>F1-Score</th><th>Test samples</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>😞 Negative</td>
+          <td>0.78</td><td>0.94</td><td>0.85</td><td>163</td>
+        </tr>
+        <tr>
+          <td>😐 Neutral</td>
+          <td style="color:var(--red); font-weight:700;">0.00</td>
+          <td style="color:var(--red); font-weight:700;">0.00</td>
+          <td style="color:var(--red); font-weight:700;">0.00</td>
+          <td>15</td>
+        </tr>
+        <tr>
+          <td>😊 Positive</td>
+          <td>0.88</td><td>0.75</td><td>0.81</td><td>122</td>
+        </tr>
+        <tr style="font-weight:700; background:var(--bg3);">
+          <td>Overall (weighted avg)</td>
+          <td>0.78</td><td>0.81</td><td>0.79</td><td>300</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+const C = Chart;
+const gridColor = 'rgba(0,0,0,0.06)';
+const tickColor = '#a39d96';
+const defaults = {
+  plugins: { legend: { labels: { color: '#6b6560', font: { family: 'Nunito', size: 12, weight: '700' } } } },
+  scales: {
+    x: { grid: { color: gridColor }, ticks: { color: tickColor, font: { family: 'Nunito', size: 12 } } },
+    y: { grid: { color: gridColor }, ticks: { color: tickColor, font: { family: 'Nunito', size: 12 } } }
+  }
+};
+
+new C(document.getElementById('accuracyChart'), {
+  type: 'bar',
+  data: {
+    labels: ['VADER', 'Naive Bayes', 'Hybrid'],
+    datasets: [{ data: [68.67, 81.33, 81.33],
+      backgroundColor: ['rgba(42,157,92,0.7)', 'rgba(59,111,212,0.7)', 'rgba(232,99,58,0.7)'],
+      borderColor: ['#2a9d5c','#3b6fd4','#e8633a'], borderWidth:2, borderRadius:8 }]
+  },
+  options: { ...defaults, plugins: { ...defaults.plugins, legend: { display: false } },
+    scales: { ...defaults.scales, y: { ...defaults.scales.y, min:0, max:100,
+      ticks: { ...defaults.scales.y.ticks, callback: v => v+'%' } } } }
+});
+
+new C(document.getElementById('sentimentPie'), {
+  type: 'doughnut',
+  data: {
+    labels: ['😊 Positive (574)', '😐 Neutral (75)', '😞 Negative (848)'],
+    datasets: [{ data: [574, 75, 848],
+      backgroundColor: ['rgba(42,157,92,0.8)','rgba(201,138,10,0.8)','rgba(214,59,59,0.8)'],
+      borderColor: ['#2a9d5c','#c98a0a','#d63b3b'], borderWidth:2 }]
+  },
+  options: { plugins: { legend: { labels: { color:'#6b6560', font:{ family:'Nunito', size:12, weight:'700' } } } }, cutout:'60%' }
+});
+
+new C(document.getElementById('appBar'), {
+  type: 'bar',
+  data: {
+    labels: ['GCash', 'Grab', 'Maya'],
+    datasets: [
+      { label: '😊 Positive', data: [144,222,244], backgroundColor:'rgba(42,157,92,0.75)', borderColor:'#2a9d5c', borderWidth:1, borderRadius:6 },
+      { label: '😐 Neutral',  data: [16,19,40],    backgroundColor:'rgba(201,138,10,0.75)', borderColor:'#c98a0a', borderWidth:1, borderRadius:6 },
+      { label: '😞 Negative', data: [290,265,257], backgroundColor:'rgba(214,59,59,0.75)',  borderColor:'#d63b3b', borderWidth:1, borderRadius:6 },
+    ]
+  },
+  options: { ...defaults, scales: { ...defaults.scales, y: { ...defaults.scales.y,
+    ticks: { ...defaults.scales.y.ticks, callback: v => v+' reviews' } } } }
+});
+
+new C(document.getElementById('ratingBar'), {
+  type: 'bar',
+  data: {
+    labels: ['😞 Negative','😐 Neutral','😊 Positive'],
+    datasets: [{ data: [848,75,574],
+      backgroundColor: ['rgba(214,59,59,0.8)','rgba(201,138,10,0.8)','rgba(42,157,92,0.8)'],
+      borderRadius:8, borderWidth:0 }]
+  },
+  options: { ...defaults, plugins: { ...defaults.plugins, legend:{display:false} },
+    scales: { ...defaults.scales, y: { ...defaults.scales.y,
+      ticks: { ...defaults.scales.y.ticks, callback: v => v+' reviews' } } } }
+});
+
+new C(document.getElementById('metricsBar'), {
+  type: 'bar',
+  data: {
+    labels: ['😞 Negative','😐 Neutral','😊 Positive'],
+    datasets: [
+      { label: 'Precision', data:[0.78,0.00,0.88], backgroundColor:'rgba(59,111,212,0.7)',  borderRadius:4, borderWidth:0 },
+      { label: 'Recall',    data:[0.94,0.00,0.75], backgroundColor:'rgba(42,157,92,0.7)',   borderRadius:4, borderWidth:0 },
+      { label: 'F1-Score',  data:[0.85,0.00,0.81], backgroundColor:'rgba(232,99,58,0.7)',   borderRadius:4, borderWidth:0 },
+    ]
+  },
+  options: { ...defaults, scales: { ...defaults.scales, y: { ...defaults.scales.y, min:0, max:1 } } }
+});
+</script>
+{% endblock %}

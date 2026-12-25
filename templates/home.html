@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+{% block title %}SentiPH — PH App Sentiment Analyzer{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-tag">🇵🇭 CS191-2P / CS193-3P Final Project</div>
+    <h1>What do Filipinos really think about their <em>favorite apps?</em></h1>
+    <p>SentiPH reads Google Play reviews from GCash, Maya, and Grab — and automatically figures out if each review is positive, neutral, or negative.</p>
+    <div class="hero-btns">
+      <a href="/analyze" class="btn btn-primary">Try it now →</a>
+      <a href="/results" class="btn btn-outline">See the results</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="app-card">
+      <div class="app-card-name">💙 GCash</div>
+      <div class="app-card-bar"><div class="app-card-bar-fill" style="width:32%; background:#0066ff;"></div></div>
+      <div class="app-card-label">32% positive reviews</div>
+    </div>
+    <div class="app-card">
+      <div class="app-card-name">💚 Maya</div>
+      <div class="app-card-bar"><div class="app-card-bar-fill" style="width:45%; background:#00c896;"></div></div>
+      <div class="app-card-label">45% positive reviews</div>
+    </div>
+    <div class="app-card">
+      <div class="app-card-name">🟢 Grab</div>
+      <div class="app-card-bar"><div class="app-card-bar-fill" style="width:44%; background:#00b14f;"></div></div>
+      <div class="app-card-label">44% positive reviews</div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="border-top: 1px solid var(--border);">
+  <div class="section-tag">📊 By the numbers</div>
+  <h2>What we analyzed</h2>
+  <p>We collected real reviews from the Google Play Store Philippines and trained a model to understand the sentiment behind each one.</p>
+  <div class="stats">
+    <div class="stat-card">
+      <div class="num">1,497</div>
+      <div class="label">Reviews analyzed</div>
+    </div>
+    <div class="stat-card">
+      <div class="num">3</div>
+      <div class="label">Apps covered</div>
+    </div>
+    <div class="stat-card">
+      <div class="num">2</div>
+      <div class="label">AI techniques used</div>
+    </div>
+    <div class="stat-card">
+      <div class="num">81.33%</div>
+      <div class="label">Model accuracy</div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="border-top: 1px solid var(--border);">
+  <div class="section-tag">✨ Features</div>
+  <h2>What SentiPH can do</h2>
+  <div class="cards">
+    <div class="card">
+      <div class="card-icon">🔍</div>
+      <h3>Analyze any review</h3>
+      <p>Type or paste any app review and get an instant result — positive, neutral, or negative — with a full explanation.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🤖</div>
+      <h3>Two AI models in one</h3>
+      <p>Uses VADER (a word-based analyzer) and Naive Bayes (a trained ML model) together for better accuracy.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">📊</div>
+      <h3>Visual charts</h3>
+      <p>See how GCash, Maya, and Grab compare side by side with easy-to-read charts and graphs.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">💡</div>
+      <h3>Get recommendations</h3>
+      <p>Every result comes with a plain-English recommendation — what the app developer should do about this review.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🇵🇭</div>
+      <h3>Built for PH users</h3>
+      <p>Trained specifically on Filipino app reviews from the Google Play Store PH region.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">📖</div>
+      <h3>Fully explained</h3>
+      <p>Every page explains how the model works in plain language — no data science degree needed to understand it.</p>
+    </div>
+  </div>
+</section>
+{% endblock %}

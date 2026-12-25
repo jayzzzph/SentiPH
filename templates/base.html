@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>{% block title %}SentiPH{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  {% block head %}{% endblock %}
+</head>
+<body>
+
+<nav class="nav">
+  <a href="/" class="nav-logo">Senti<span>PH</span></a>
+  <ul class="nav-links">
+    <li><a href="/" class="{% if request.path == '/' %}active{% endif %}">Home</a></li>
+    <li><a href="/dataset" class="{% if request.path == '/dataset' %}active{% endif %}">Dataset</a></li>
+    <li><a href="/model" class="{% if request.path == '/model' %}active{% endif %}">Model</a></li>
+    <li><a href="/results" class="{% if request.path == '/results' %}active{% endif %}">Results</a></li>
+    <li><a href="/analyze" class="nav-cta {% if request.path == '/analyze' %}active{% endif %}">Analyze</a></li>
+  </ul>
+</nav>
+
+<main>
+  {% block content %}{% endblock %}
+</main>
+
+<footer class="footer">
+  <p>SentiPH &mdash; PH App Sentiment Analyzer &bull; CS191-2P / CS193-3P Final Project</p>
+</footer>
+
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>
