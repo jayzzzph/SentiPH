@@ -1,0 +1,42 @@
+{
+  "raw_rows": 2479,
+  "after_original_cleaning": 1497,
+  "conflicting_rows_dropped": 2,
+  "conflicting_texts": 1,
+  "extra_copies_dropped": 4,
+  "final_rows": 1491,
+  "split_counts": {
+    "test": {
+      "negative": 170,
+      "positive": 114,
+      "neutral": 15
+    },
+    "train": {
+      "negative": 676,
+      "positive": 456,
+      "neutral": 60
+    }
+  },
+  "short_check": {
+    "short_rows": 399,
+    "no_words_left_after_cleaning": 28,
+    "already_in_main_data": 0,
+    "conflicting_rows_dropped": 14,
+    "conflicting_texts": 6,
+    "extra_copies_dropped": 63,
+    "short_rows_kept": 294,
+    "split_counts": {
+      "test": {
+        "positive": 46,
+        "negative": 12,
+        "neutral": 1
+      },
+      "train": {
+        "positive": 184,
+        "negative": 47,
+        "neutral": 4
+      }
+    }
+  },
+  "split_seed": 2026
+}

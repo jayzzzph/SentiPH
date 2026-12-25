@@ -1,0 +1,153 @@
+{
+  "n_train": 1192,
+  "winner": "Hybrid (TF-IDF + VADER)",
+  "models": {
+    "Majority class": {
+      "settings": {},
+      "cv_macro_f1": 0.2413,
+      "cv_macro_f1_ci95": [
+        0.2329,
+        0.2489
+      ],
+      "cv_accuracy": 0.5671,
+      "cv_f1_per_class": {
+        "negative": 0.7238,
+        "neutral": 0.0,
+        "positive": 0.0
+      },
+      "winner_minus_this_ci95": [
+        0.334,
+        0.3932
+      ]
+    },
+    "VADER": {
+      "settings": {
+        "clf__clean": true
+      },
+      "cv_macro_f1": 0.4989,
+      "cv_macro_f1_ci95": [
+        0.4751,
+        0.5236
+      ],
+      "cv_accuracy": 0.6216,
+      "cv_f1_per_class": {
+        "negative": 0.6848,
+        "neutral": 0.0987,
+        "positive": 0.7131
+      },
+      "winner_minus_this_ci95": [
+        0.0674,
+        0.1426
+      ]
+    },
+    "Naive Bayes": {
+      "settings": {
+        "clf": "MultinomialNB",
+        "clf__alpha": 0.03,
+        "clf__fit_prior": false,
+        "tfidf__min_df": 2,
+        "tfidf__ngram_range": [
+          1,
+          2
+        ],
+        "tfidf__sublinear_tf": true
+      },
+      "cv_macro_f1": 0.5839,
+      "cv_macro_f1_ci95": [
+        0.5602,
+        0.6088
+      ],
+      "cv_accuracy": 0.781,
+      "cv_f1_per_class": {
+        "negative": 0.8458,
+        "neutral": 0.1154,
+        "positive": 0.7905
+      },
+      "winner_minus_this_ci95": [
+        -0.01,
+        0.0534
+      ]
+    },
+    "Logistic Regression": {
+      "settings": {
+        "clf__C": 1,
+        "clf__class_weight": "balanced",
+        "tfidf__min_df": 2,
+        "tfidf__ngram_range": [
+          1,
+          2
+        ],
+        "tfidf__sublinear_tf": false
+      },
+      "cv_macro_f1": 0.5802,
+      "cv_macro_f1_ci95": [
+        0.5555,
+        0.6064
+      ],
+      "cv_accuracy": 0.8029,
+      "cv_f1_per_class": {
+        "negative": 0.851,
+        "neutral": 0.0869,
+        "positive": 0.8026
+      },
+      "winner_minus_this_ci95": [
+        -0.0028,
+        0.0513
+      ]
+    },
+    "Linear SVM": {
+      "settings": {
+        "clf__C": 0.3,
+        "clf__class_weight": "balanced",
+        "tfidf__min_df": 2,
+        "tfidf__ngram_range": [
+          1,
+          1
+        ],
+        "tfidf__sublinear_tf": true
+      },
+      "cv_macro_f1": 0.5677,
+      "cv_macro_f1_ci95": [
+        0.5494,
+        0.5859
+      ],
+      "cv_accuracy": 0.8119,
+      "cv_f1_per_class": {
+        "negative": 0.8591,
+        "neutral": 0.0394,
+        "positive": 0.8046
+      },
+      "winner_minus_this_ci95": [
+        0.0116,
+        0.0612
+      ]
+    },
+    "Hybrid (TF-IDF + VADER)": {
+      "settings": {
+        "clf__C": 3,
+        "clf__class_weight": "balanced",
+        "features__tfidf__min_df": 1,
+        "features__tfidf__ngram_range": [
+          1,
+          1
+        ],
+        "features__tfidf__sublinear_tf": true
+      },
+      "cv_macro_f1": 0.6041,
+      "cv_macro_f1_ci95": [
+        0.5758,
+        0.635
+      ],
+      "cv_accuracy": 0.8097,
+      "cv_f1_per_class": {
+        "negative": 0.8571,
+        "neutral": 0.1414,
+        "positive": 0.8138
+      },
+      "winner_minus_this_ci95": [
+        0.0,
+        0.0
+      ]
+    }
+  }
+}
