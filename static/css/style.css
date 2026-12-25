@@ -316,3 +316,6 @@ tr:hover td { background: var(--bg3); }
   from { opacity: 0; transform: translateY(10px); }
   to   { opacity: 1; transform: translateY(0); }
 }
+
+/* Analyze page: error message */
+.error-card { background: #fdecec; border: 1.5px solid #b42323; color: #7a1414; border-radius: 12px; padding: 18px; line-height: 1.6; }

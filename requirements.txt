@@ -1,5 +1,8 @@
-flask>=3.0.0
-vaderSentiment>=3.3.2
-scikit-learn>=1.4.0
-numpy>=1.26.0
-pandas>=2.2.0
+# Tested with Python 3.14. The model file must be loaded with this scikit-learn version.
+Flask==3.1.2
+joblib==1.5.3
+numpy==2.4.2
+pandas==3.0.1
+scikit-learn==1.8.0
+scipy==1.17.0
+vaderSentiment==3.3.2

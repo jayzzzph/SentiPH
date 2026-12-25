@@ -1,0 +1,2058 @@
+{
+  "created": "2026-12-25",
+  "scikit_learn": "1.8.0",
+  "data": {
+    "raw_rows": 2479,
+    "after_original_cleaning": 1497,
+    "conflicting_rows_dropped": 2,
+    "conflicting_texts": 1,
+    "extra_copies_dropped": 4,
+    "final_rows": 1491,
+    "split_counts": {
+      "test": {
+        "negative": 170,
+        "positive": 114,
+        "neutral": 15
+      },
+      "train": {
+        "negative": 676,
+        "positive": 456,
+        "neutral": 60
+      }
+    },
+    "short_check": {
+      "short_rows": 399,
+      "no_words_left_after_cleaning": 28,
+      "already_in_main_data": 0,
+      "conflicting_rows_dropped": 14,
+      "conflicting_texts": 6,
+      "extra_copies_dropped": 63,
+      "short_rows_kept": 294,
+      "split_counts": {
+        "test": {
+          "positive": 46,
+          "negative": 12,
+          "neutral": 1
+        },
+        "train": {
+          "positive": 184,
+          "negative": 47,
+          "neutral": 4
+        }
+      }
+    },
+    "split_seed": 2026
+  },
+  "three_class": {
+    "note": "MAIN RESULT: negative / neutral / positive",
+    "n_train": 1192,
+    "winner_chosen_by_cv": "Hybrid (TF-IDF + VADER)",
+    "cross_validation": {
+      "Majority class": {
+        "settings": {},
+        "cv_macro_f1": 0.2413,
+        "cv_macro_f1_ci95": [
+          0.2329,
+          0.2489
+        ],
+        "cv_accuracy": 0.5671,
+        "cv_f1_per_class": {
+          "negative": 0.7238,
+          "neutral": 0.0,
+          "positive": 0.0
+        },
+        "winner_minus_this_ci95": [
+          0.334,
+          0.3932
+        ]
+      },
+      "VADER": {
+        "settings": {
+          "clf__clean": true
+        },
+        "cv_macro_f1": 0.4989,
+        "cv_macro_f1_ci95": [
+          0.4751,
+          0.5236
+        ],
+        "cv_accuracy": 0.6216,
+        "cv_f1_per_class": {
+          "negative": 0.6848,
+          "neutral": 0.0987,
+          "positive": 0.7131
+        },
+        "winner_minus_this_ci95": [
+          0.0674,
+          0.1426
+        ]
+      },
+      "Naive Bayes": {
+        "settings": {
+          "clf": "MultinomialNB",
+          "clf__alpha": 0.03,
+          "clf__fit_prior": false,
+          "tfidf__min_df": 2,
+          "tfidf__ngram_range": [
+            1,
+            2
+          ],
+          "tfidf__sublinear_tf": true
+        },
+        "cv_macro_f1": 0.5839,
+        "cv_macro_f1_ci95": [
+          0.5602,
+          0.6088
+        ],
+        "cv_accuracy": 0.781,
+        "cv_f1_per_class": {
+          "negative": 0.8458,
+          "neutral": 0.1154,
+          "positive": 0.7905
+        },
+        "winner_minus_this_ci95": [
+          -0.01,
+          0.0534
+        ]
+      },
+      "Logistic Regression": {
+        "settings": {
+          "clf__C": 1,
+          "clf__class_weight": "balanced",
+          "tfidf__min_df": 2,
+          "tfidf__ngram_range": [
+            1,
+            2
+          ],
+          "tfidf__sublinear_tf": false
+        },
+        "cv_macro_f1": 0.5802,
+        "cv_macro_f1_ci95": [
+          0.5555,
+          0.6064
+        ],
+        "cv_accuracy": 0.8029,
+        "cv_f1_per_class": {
+          "negative": 0.851,
+          "neutral": 0.0869,
+          "positive": 0.8026
+        },
+        "winner_minus_this_ci95": [
+          -0.0028,
+          0.0513
+        ]
+      },
+      "Linear SVM": {
+        "settings": {
+          "clf__C": 0.3,
+          "clf__class_weight": "balanced",
+          "tfidf__min_df": 2,
+          "tfidf__ngram_range": [
+            1,
+            1
+          ],
+          "tfidf__sublinear_tf": true
+        },
+        "cv_macro_f1": 0.5677,
+        "cv_macro_f1_ci95": [
+          0.5494,
+          0.5859
+        ],
+        "cv_accuracy": 0.8119,
+        "cv_f1_per_class": {
+          "negative": 0.8591,
+          "neutral": 0.0394,
+          "positive": 0.8046
+        },
+        "winner_minus_this_ci95": [
+          0.0116,
+          0.0612
+        ]
+      },
+      "Hybrid (TF-IDF + VADER)": {
+        "settings": {
+          "clf__C": 3,
+          "clf__class_weight": "balanced",
+          "features__tfidf__min_df": 1,
+          "features__tfidf__ngram_range": [
+            1,
+            1
+          ],
+          "features__tfidf__sublinear_tf": true
+        },
+        "cv_macro_f1": 0.6041,
+        "cv_macro_f1_ci95": [
+          0.5758,
+          0.635
+        ],
+        "cv_accuracy": 0.8097,
+        "cv_f1_per_class": {
+          "negative": 0.8571,
+          "neutral": 0.1414,
+          "positive": 0.8138
+        },
+        "winner_minus_this_ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "test": {
+      "n_test": 299,
+      "models": {
+        "Majority class": {
+          "macro_f1": 0.2416,
+          "macro_f1_ci95": [
+            0.2257,
+            0.2557
+          ],
+          "accuracy": 0.5686,
+          "accuracy_ci95": [
+            0.5117,
+            0.6222
+          ],
+          "per_class": {
+            "negative": {
+              "precision": 0.5686,
+              "recall": 1.0,
+              "f1": 0.7249,
+              "support": 170
+            },
+            "neutral": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 15
+            },
+            "positive": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 114
+            }
+          },
+          "confusion_matrix": {
+            "labels": [
+              "negative",
+              "neutral",
+              "positive"
+            ],
+            "rows_actual_cols_predicted": [
+              [
+                170,
+                0,
+                0
+              ],
+              [
+                15,
+                0,
+                0
+              ],
+              [
+                114,
+                0,
+                0
+              ]
+            ]
+          },
+          "winner_minus_this_ci95": [
+            0.3064,
+            0.4607
+          ]
+        },
+        "VADER": {
+          "macro_f1": 0.5059,
+          "macro_f1_ci95": [
+            0.4569,
+            0.556
+          ],
+          "accuracy": 0.612,
+          "accuracy_ci95": [
+            0.5585,
+            0.6656
+          ],
+          "per_class": {
+            "negative": {
+              "precision": 0.8911,
+              "recall": 0.5294,
+              "f1": 0.6642,
+              "support": 170
+            },
+            "neutral": {
+              "precision": 0.0938,
+              "recall": 0.4,
+              "f1": 0.1519,
+              "support": 15
+            },
+            "positive": {
+              "precision": 0.6493,
+              "recall": 0.7632,
+              "f1": 0.7016,
+              "support": 114
+            }
+          },
+          "confusion_matrix": {
+            "labels": [
+              "negative",
+              "neutral",
+              "positive"
+            ],
+            "rows_actual_cols_predicted": [
+              [
+                90,
+                38,
+                42
+              ],
+              [
+                4,
+                6,
+                5
+              ],
+              [
+                7,
+                20,
+                87
+              ]
+            ]
+          },
+          "winner_minus_this_ci95": [
+            0.0293,
+            0.2162
+          ]
+        },
+        "Naive Bayes": {
+          "macro_f1": 0.5745,
+          "macro_f1_ci95": [
+            0.5225,
+            0.6399
+          ],
+          "accuracy": 0.796,
+          "accuracy_ci95": [
+            0.7458,
+            0.8395
+          ],
+          "per_class": {
+            "negative": {
+              "precision": 0.7958,
+              "recall": 0.8941,
+              "f1": 0.8421,
+              "support": 170
+            },
+            "neutral": {
+              "precision": 0.125,
+              "recall": 0.0667,
+              "f1": 0.087,
+              "support": 15
+            },
+            "positive": {
+              "precision": 0.85,
+              "recall": 0.7456,
+              "f1": 0.7944,
+              "support": 114
+            }
+          },
+          "confusion_matrix": {
+            "labels": [
+              "negative",
+              "neutral",
+              "positive"
+            ],
+            "rows_actual_cols_predicted": [
+              [
+                152,
+                4,
+                14
+              ],
+              [
+                13,
+                1,
+                1
+              ],
+              [
+                26,
+                3,
+                85
+              ]
+            ]
+          },
+          "winner_minus_this_ci95": [
+            -0.0043,
+            0.1188
+          ]
+        },
+        "Logistic Regression": {
+          "macro_f1": 0.5995,
+          "macro_f1_ci95": [
+            0.5463,
+            0.6688
+          ],
+          "accuracy": 0.8294,
+          "accuracy_ci95": [
+            0.7859,
+            0.8729
+          ],
+          "per_class": {
+            "negative": {
+              "precision": 0.822,
+              "recall": 0.9235,
+              "f1": 0.8698,
+              "support": 170
+            },
+            "neutral": {
+              "precision": 0.1667,
+              "recall": 0.0667,
+              "f1": 0.0952,
+              "support": 15
+            },
+            "positive": {
+              "precision": 0.8824,
+              "recall": 0.7895,
+              "f1": 0.8333,
+              "support": 114
+            }
+          },
+          "confusion_matrix": {
+            "labels": [
+              "negative",
+              "neutral",
+              "positive"
+            ],
+            "rows_actual_cols_predicted": [
+              [
+                157,
+                3,
+                10
+              ],
+              [
+                12,
+                1,
+                2
+              ],
+              [
+                22,
+                2,
+                90
+              ]
+            ]
+          },
+          "winner_minus_this_ci95": [
+            -0.0265,
+            0.0882
+          ]
+        },
+        "Linear SVM": {
+          "macro_f1": 0.5549,
+          "macro_f1_ci95": [
+            0.5246,
+            0.5822
+          ],
+          "accuracy": 0.8127,
+          "accuracy_ci95": [
+            0.7659,
+            0.8562
+          ],
+          "per_class": {
+            "negative": {
+              "precision": 0.8105,
+              "recall": 0.9059,
+              "f1": 0.8556,
+              "support": 170
+            },
+            "neutral": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 15
+            },
+            "positive": {
+              "precision": 0.8396,
+              "recall": 0.7807,
+              "f1": 0.8091,
+              "support": 114
+            }
+          },
+          "confusion_matrix": {
+            "labels": [
+              "negative",
+              "neutral",
+              "positive"
+            ],
+            "rows_actual_cols_predicted": [
+              [
+                154,
+                1,
+                15
+              ],
+              [
+                13,
+                0,
+                2
+              ],
+              [
+                23,
+                2,
+                89
+              ]
+            ]
+          },
+          "winner_minus_this_ci95": [
+            -0.0021,
+            0.1468
+          ]
+        },
+        "Hybrid (TF-IDF + VADER)": {
+          "macro_f1": 0.6226,
+          "macro_f1_ci95": [
+            0.5515,
+            0.7013
+          ],
+          "accuracy": 0.8261,
+          "accuracy_ci95": [
+            0.7825,
+            0.8696
+          ],
+          "per_class": {
+            "negative": {
+              "precision": 0.858,
+              "recall": 0.8882,
+              "f1": 0.8728,
+              "support": 170
+            },
+            "neutral": {
+              "precision": 0.25,
+              "recall": 0.1333,
+              "f1": 0.1739,
+              "support": 15
+            },
+            "positive": {
+              "precision": 0.8174,
+              "recall": 0.8246,
+              "f1": 0.821,
+              "support": 114
+            }
+          },
+          "confusion_matrix": {
+            "labels": [
+              "negative",
+              "neutral",
+              "positive"
+            ],
+            "rows_actual_cols_predicted": [
+              [
+                151,
+                2,
+                17
+              ],
+              [
+                9,
+                2,
+                4
+              ],
+              [
+                16,
+                4,
+                94
+              ]
+            ]
+          },
+          "winner_minus_this_ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "Original Naive Bayes recipe": {
+          "macro_f1": 0.5496,
+          "macro_f1_ci95": [
+            0.5185,
+            0.5774
+          ],
+          "accuracy": 0.8127,
+          "accuracy_ci95": [
+            0.7691,
+            0.8562
+          ],
+          "per_class": {
+            "negative": {
+              "precision": 0.7816,
+              "recall": 0.9471,
+              "f1": 0.8564,
+              "support": 170
+            },
+            "neutral": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 15
+            },
+            "positive": {
+              "precision": 0.8817,
+              "recall": 0.7193,
+              "f1": 0.7923,
+              "support": 114
+            }
+          },
+          "confusion_matrix": {
+            "labels": [
+              "negative",
+              "neutral",
+              "positive"
+            ],
+            "rows_actual_cols_predicted": [
+              [
+                161,
+                0,
+                9
+              ],
+              [
+                13,
+                0,
+                2
+              ],
+              [
+                32,
+                0,
+                82
+              ]
+            ]
+          },
+          "winner_minus_this_ci95": [
+            0.0002,
+            0.1532
+          ]
+        }
+      }
+    }
+  },
+  "binary": {
+    "note": "SECONDARY RESULT: positive vs negative only, neutral reviews left out",
+    "n_train": 1132,
+    "winner_chosen_by_cv": "Hybrid (TF-IDF + VADER)",
+    "cross_validation": {
+      "Majority class": {
+        "settings": {},
+        "cv_macro_f1": 0.3739,
+        "cv_macro_f1_ci95": [
+          0.3623,
+          0.3851
+        ],
+        "cv_accuracy": 0.5972,
+        "cv_f1_per_class": {
+          "negative": 0.7478,
+          "positive": 0.0
+        },
+        "winner_minus_this_ci95": [
+          0.4724,
+          0.5151
+        ]
+      },
+      "VADER": {
+        "settings": {
+          "clf__clean": false
+        },
+        "cv_macro_f1": 0.7701,
+        "cv_macro_f1_ci95": [
+          0.7454,
+          0.7945
+        ],
+        "cv_accuracy": 0.7756,
+        "cv_f1_per_class": {
+          "negative": 0.8058,
+          "positive": 0.7343
+        },
+        "winner_minus_this_ci95": [
+          0.0763,
+          0.1197
+        ]
+      },
+      "Naive Bayes": {
+        "settings": {
+          "clf": "MultinomialNB",
+          "clf__alpha": 0.3,
+          "clf__fit_prior": false,
+          "tfidf__min_df": 2,
+          "tfidf__ngram_range": [
+            1,
+            2
+          ],
+          "tfidf__sublinear_tf": true
+        },
+        "cv_macro_f1": 0.8609,
+        "cv_macro_f1_ci95": [
+          0.8407,
+          0.8801
+        ],
+        "cv_accuracy": 0.8707,
+        "cv_f1_per_class": {
+          "negative": 0.8977,
+          "positive": 0.8241
+        },
+        "winner_minus_this_ci95": [
+          -0.0098,
+          0.0241
+        ]
+      },
+      "Logistic Regression": {
+        "settings": {
+          "clf__C": 1,
+          "clf__class_weight": "balanced",
+          "tfidf__min_df": 2,
+          "tfidf__ngram_range": [
+            1,
+            2
+          ],
+          "tfidf__sublinear_tf": true
+        },
+        "cv_macro_f1": 0.8545,
+        "cv_macro_f1_ci95": [
+          0.8339,
+          0.8742
+        ],
+        "cv_accuracy": 0.8647,
+        "cv_f1_per_class": {
+          "negative": 0.893,
+          "positive": 0.816
+        },
+        "winner_minus_this_ci95": [
+          -0.0033,
+          0.0306
+        ]
+      },
+      "Linear SVM": {
+        "settings": {
+          "clf__C": 0.3,
+          "clf__class_weight": "balanced",
+          "tfidf__min_df": 2,
+          "tfidf__ngram_range": [
+            1,
+            2
+          ],
+          "tfidf__sublinear_tf": true
+        },
+        "cv_macro_f1": 0.8568,
+        "cv_macro_f1_ci95": [
+          0.8364,
+          0.8754
+        ],
+        "cv_accuracy": 0.8664,
+        "cv_f1_per_class": {
+          "negative": 0.8939,
+          "positive": 0.8196
+        },
+        "winner_minus_this_ci95": [
+          -0.0049,
+          0.0274
+        ]
+      },
+      "Hybrid (TF-IDF + VADER)": {
+        "settings": {
+          "clf__C": 10,
+          "clf__class_weight": "balanced",
+          "features__tfidf__min_df": 2,
+          "features__tfidf__ngram_range": [
+            1,
+            2
+          ],
+          "features__tfidf__sublinear_tf": true
+        },
+        "cv_macro_f1": 0.868,
+        "cv_macro_f1_ci95": [
+          0.8484,
+          0.8857
+        ],
+        "cv_accuracy": 0.8751,
+        "cv_f1_per_class": {
+          "negative": 0.8986,
+          "positive": 0.8374
+        },
+        "winner_minus_this_ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "test": {
+      "n_test": 284,
+      "models": {
+        "Majority class": {
+          "macro_f1": 0.3744,
+          "macro_f1_ci95": [
+            0.3516,
+            0.397
+          ],
+          "accuracy": 0.5986,
+          "accuracy_ci95": [
+            0.5423,
+            0.6585
+          ],
+          "per_class": {
+            "negative": {
+              "precision": 0.5986,
+              "recall": 1.0,
+              "f1": 0.7489,
+              "support": 170
+            },
+            "positive": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 114
+            }
+          },
+          "confusion_matrix": {
+            "labels": [
+              "negative",
+              "positive"
+            ],
+            "rows_actual_cols_predicted": [
+              [
+                170,
+                0
+              ],
+              [
+                114,
+                0
+              ]
+            ]
+          },
+          "winner_minus_this_ci95": [
+            0.4524,
+            0.5439
+          ]
+        },
+        "VADER": {
+          "macro_f1": 0.7347,
+          "macro_f1_ci95": [
+            0.6837,
+            0.7853
+          ],
+          "accuracy": 0.7394,
+          "accuracy_ci95": [
+            0.6866,
+            0.7887
+          ],
+          "per_class": {
+            "negative": {
+              "precision": 0.8158,
+              "recall": 0.7294,
+              "f1": 0.7702,
+              "support": 170
+            },
+            "positive": {
+              "precision": 0.6515,
+              "recall": 0.7544,
+              "f1": 0.6992,
+              "support": 114
+            }
+          },
+          "confusion_matrix": {
+            "labels": [
+              "negative",
+              "positive"
+            ],
+            "rows_actual_cols_predicted": [
+              [
+                124,
+                46
+              ],
+              [
+                28,
+                86
+              ]
+            ]
+          },
+          "winner_minus_this_ci95": [
+            0.089,
+            0.1906
+          ]
+        },
+        "Naive Bayes": {
+          "macro_f1": 0.8344,
+          "macro_f1_ci95": [
+            0.7891,
+            0.8773
+          ],
+          "accuracy": 0.8451,
+          "accuracy_ci95": [
+            0.8028,
+            0.8838
+          ],
+          "per_class": {
+            "negative": {
+              "precision": 0.8387,
+              "recall": 0.9176,
+              "f1": 0.8764,
+              "support": 170
+            },
+            "positive": {
+              "precision": 0.8571,
+              "recall": 0.7368,
+              "f1": 0.7925,
+              "support": 114
+            }
+          },
+          "confusion_matrix": {
+            "labels": [
+              "negative",
+              "positive"
+            ],
+            "rows_actual_cols_predicted": [
+              [
+                156,
+                14
+              ],
+              [
+                30,
+                84
+              ]
+            ]
+          },
+          "winner_minus_this_ci95": [
+            -0.0005,
+            0.08
+          ]
+        },
+        "Logistic Regression": {
+          "macro_f1": 0.8831,
+          "macro_f1_ci95": [
+            0.8425,
+            0.9228
+          ],
+          "accuracy": 0.8908,
+          "accuracy_ci95": [
+            0.8521,
+            0.9261
+          ],
+          "per_class": {
+            "negative": {
+              "precision": 0.8717,
+              "recall": 0.9588,
+              "f1": 0.9132,
+              "support": 170
+            },
+            "positive": {
+              "precision": 0.9278,
+              "recall": 0.7895,
+              "f1": 0.8531,
+              "support": 114
+            }
+          },
+          "confusion_matrix": {
+            "labels": [
+              "negative",
+              "positive"
+            ],
+            "rows_actual_cols_predicted": [
+              [
+                163,
+                7
+              ],
+              [
+                24,
+                90
+              ]
+            ]
+          },
+          "winner_minus_this_ci95": [
+            -0.0439,
+            0.0289
+          ]
+        },
+        "Linear SVM": {
+          "macro_f1": 0.8805,
+          "macro_f1_ci95": [
+            0.8397,
+            0.9181
+          ],
+          "accuracy": 0.8873,
+          "accuracy_ci95": [
+            0.8486,
+            0.9225
+          ],
+          "per_class": {
+            "negative": {
+              "precision": 0.8791,
+              "recall": 0.9412,
+              "f1": 0.9091,
+              "support": 170
+            },
+            "positive": {
+              "precision": 0.902,
+              "recall": 0.807,
+              "f1": 0.8519,
+              "support": 114
+            }
+          },
+          "confusion_matrix": {
+            "labels": [
+              "negative",
+              "positive"
+            ],
+            "rows_actual_cols_predicted": [
+              [
+                160,
+                10
+              ],
+              [
+                22,
+                92
+              ]
+            ]
+          },
+          "winner_minus_this_ci95": [
+            -0.0398,
+            0.0322
+          ]
+        },
+        "Hybrid (TF-IDF + VADER)": {
+          "macro_f1": 0.8751,
+          "macro_f1_ci95": [
+            0.8344,
+            0.9132
+          ],
+          "accuracy": 0.8803,
+          "accuracy_ci95": [
+            0.8415,
+            0.9155
+          ],
+          "per_class": {
+            "negative": {
+              "precision": 0.8953,
+              "recall": 0.9059,
+              "f1": 0.9006,
+              "support": 170
+            },
+            "positive": {
+              "precision": 0.8571,
+              "recall": 0.8421,
+              "f1": 0.8496,
+              "support": 114
+            }
+          },
+          "confusion_matrix": {
+            "labels": [
+              "negative",
+              "positive"
+            ],
+            "rows_actual_cols_predicted": [
+              [
+                154,
+                16
+              ],
+              [
+                18,
+                96
+              ]
+            ]
+          },
+          "winner_minus_this_ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    }
+  },
+  "with_short_reviews": {
+    "note": "CHECK: training data also includes the 1-2 word reviews",
+    "n_train": 1427,
+    "winner_chosen_by_cv": "Hybrid (TF-IDF + VADER)",
+    "cross_validation": {
+      "Majority class": {
+        "settings": {},
+        "cv_macro_f1": 0.2242,
+        "cv_macro_f1_ci95": [
+          0.2164,
+          0.2315
+        ],
+        "cv_accuracy": 0.5067,
+        "cv_f1_per_class": {
+          "negative": 0.6726,
+          "neutral": 0.0,
+          "positive": 0.0
+        },
+        "winner_minus_this_ci95": [
+          0.3538,
+          0.4059
+        ]
+      },
+      "VADER": {
+        "settings": {
+          "clf__clean": true
+        },
+        "cv_macro_f1": 0.4925,
+        "cv_macro_f1_ci95": [
+          0.4718,
+          0.5137
+        ],
+        "cv_accuracy": 0.6076,
+        "cv_f1_per_class": {
+          "negative": 0.6791,
+          "neutral": 0.087,
+          "positive": 0.7116
+        },
+        "winner_minus_this_ci95": [
+          0.0799,
+          0.1416
+        ]
+      },
+      "Naive Bayes": {
+        "settings": {
+          "clf": "MultinomialNB",
+          "clf__alpha": 0.03,
+          "clf__fit_prior": false,
+          "tfidf__min_df": 1,
+          "tfidf__ngram_range": [
+            1,
+            2
+          ],
+          "tfidf__sublinear_tf": true
+        },
+        "cv_macro_f1": 0.5665,
+        "cv_macro_f1_ci95": [
+          0.5462,
+          0.5888
+        ],
+        "cv_accuracy": 0.7888,
+        "cv_f1_per_class": {
+          "negative": 0.8285,
+          "neutral": 0.0722,
+          "positive": 0.7987
+        },
+        "winner_minus_this_ci95": [
+          0.0113,
+          0.0653
+        ]
+      },
+      "Logistic Regression": {
+        "settings": {
+          "clf__C": 3,
+          "clf__class_weight": "balanced",
+          "tfidf__min_df": 1,
+          "tfidf__ngram_range": [
+            1,
+            1
+          ],
+          "tfidf__sublinear_tf": false
+        },
+        "cv_macro_f1": 0.5786,
+        "cv_macro_f1_ci95": [
+          0.5557,
+          0.6022
+        ],
+        "cv_accuracy": 0.7919,
+        "cv_f1_per_class": {
+          "negative": 0.8198,
+          "neutral": 0.0908,
+          "positive": 0.8253
+        },
+        "winner_minus_this_ci95": [
+          0.0011,
+          0.0496
+        ]
+      },
+      "Linear SVM": {
+        "settings": {
+          "clf__C": 1,
+          "clf__class_weight": "balanced",
+          "tfidf__min_df": 1,
+          "tfidf__ngram_range": [
+            1,
+            1
+          ],
+          "tfidf__sublinear_tf": true
+        },
+        "cv_macro_f1": 0.5706,
+        "cv_macro_f1_ci95": [
+          0.5519,
+          0.5898
+        ],
+        "cv_accuracy": 0.8029,
+        "cv_f1_per_class": {
+          "negative": 0.8292,
+          "neutral": 0.0561,
+          "positive": 0.8265
+        },
+        "winner_minus_this_ci95": [
+          0.0103,
+          0.0581
+        ]
+      },
+      "Hybrid (TF-IDF + VADER)": {
+        "settings": {
+          "clf__C": 1,
+          "clf__class_weight": "balanced",
+          "features__tfidf__min_df": 1,
+          "features__tfidf__ngram_range": [
+            1,
+            1
+          ],
+          "features__tfidf__sublinear_tf": false
+        },
+        "cv_macro_f1": 0.6038,
+        "cv_macro_f1_ci95": [
+          0.5794,
+          0.628
+        ],
+        "cv_accuracy": 0.8011,
+        "cv_f1_per_class": {
+          "negative": 0.8306,
+          "neutral": 0.1361,
+          "positive": 0.8446
+        },
+        "winner_minus_this_ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "same_test_as_main": {
+      "n_test": 299,
+      "models": {
+        "Majority class": {
+          "macro_f1": 0.2416,
+          "macro_f1_ci95": [
+            0.2257,
+            0.2557
+          ],
+          "accuracy": 0.5686,
+          "accuracy_ci95": [
+            0.5117,
+            0.6222
+          ],
+          "per_class": {
+            "negative": {
+              "precision": 0.5686,
+              "recall": 1.0,
+              "f1": 0.7249,
+              "support": 170
+            },
+            "neutral": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 15
+            },
+            "positive": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 114
+            }
+          },
+          "confusion_matrix": {
+            "labels": [
+              "negative",
+              "neutral",
+              "positive"
+            ],
+            "rows_actual_cols_predicted": [
+              [
+                170,
+                0,
+                0
+              ],
+              [
+                15,
+                0,
+                0
+              ],
+              [
+                114,
+                0,
+                0
+              ]
+            ]
+          },
+          "winner_minus_this_ci95": [
+            0.3138,
+            0.4611
+          ]
+        },
+        "VADER": {
+          "macro_f1": 0.5059,
+          "macro_f1_ci95": [
+            0.4569,
+            0.556
+          ],
+          "accuracy": 0.612,
+          "accuracy_ci95": [
+            0.5585,
+            0.6656
+          ],
+          "per_class": {
+            "negative": {
+              "precision": 0.8911,
+              "recall": 0.5294,
+              "f1": 0.6642,
+              "support": 170
+            },
+            "neutral": {
+              "precision": 0.0938,
+              "recall": 0.4,
+              "f1": 0.1519,
+              "support": 15
+            },
+            "positive": {
+              "precision": 0.6493,
+              "recall": 0.7632,
+              "f1": 0.7016,
+              "support": 114
+            }
+          },
+          "confusion_matrix": {
+            "labels": [
+              "negative",
+              "neutral",
+              "positive"
+            ],
+            "rows_actual_cols_predicted": [
+              [
+                90,
+                38,
+                42
+              ],
+              [
+                4,
+                6,
+                5
+              ],
+              [
+                7,
+                20,
+                87
+              ]
+            ]
+          },
+          "winner_minus_this_ci95": [
+            0.0417,
+            0.2025
+          ]
+        },
+        "Naive Bayes": {
+          "macro_f1": 0.603,
+          "macro_f1_ci95": [
+            0.5404,
+            0.6816
+          ],
+          "accuracy": 0.8294,
+          "accuracy_ci95": [
+            0.786,
+            0.8696
+          ],
+          "per_class": {
+            "negative": {
+              "precision": 0.8061,
+              "recall": 0.9294,
+              "f1": 0.8634,
+              "support": 170
+            },
+            "neutral": {
+              "precision": 0.5,
+              "recall": 0.0667,
+              "f1": 0.1176,
+              "support": 15
+            },
+            "positive": {
+              "precision": 0.8812,
+              "recall": 0.7807,
+              "f1": 0.8279,
+              "support": 114
+            }
+          },
+          "confusion_matrix": {
+            "labels": [
+              "negative",
+              "neutral",
+              "positive"
+            ],
+            "rows_actual_cols_predicted": [
+              [
+                158,
+                0,
+                12
+              ],
+              [
+                14,
+                1,
+                0
+              ],
+              [
+                24,
+                1,
+                89
+              ]
+            ]
+          },
+          "winner_minus_this_ci95": [
+            -0.0862,
+            0.1254
+          ]
+        },
+        "Logistic Regression": {
+          "macro_f1": 0.5776,
+          "macro_f1_ci95": [
+            0.5296,
+            0.6372
+          ],
+          "accuracy": 0.7993,
+          "accuracy_ci95": [
+            0.7559,
+            0.8428
+          ],
+          "per_class": {
+            "negative": {
+              "precision": 0.8222,
+              "recall": 0.8706,
+              "f1": 0.8457,
+              "support": 170
+            },
+            "neutral": {
+              "precision": 0.1,
+              "recall": 0.0667,
+              "f1": 0.08,
+              "support": 15
+            },
+            "positive": {
+              "precision": 0.8257,
+              "recall": 0.7895,
+              "f1": 0.8072,
+              "support": 114
+            }
+          },
+          "confusion_matrix": {
+            "labels": [
+              "negative",
+              "neutral",
+              "positive"
+            ],
+            "rows_actual_cols_predicted": [
+              [
+                148,
+                5,
+                17
+              ],
+              [
+                12,
+                1,
+                2
+              ],
+              [
+                20,
+                4,
+                90
+              ]
+            ]
+          },
+          "winner_minus_this_ci95": [
+            -0.0045,
+            0.1125
+          ]
+        },
+        "Linear SVM": {
+          "macro_f1": 0.5449,
+          "macro_f1_ci95": [
+            0.5157,
+            0.5727
+          ],
+          "accuracy": 0.796,
+          "accuracy_ci95": [
+            0.7492,
+            0.8395
+          ],
+          "per_class": {
+            "negative": {
+              "precision": 0.8167,
+              "recall": 0.8647,
+              "f1": 0.84,
+              "support": 170
+            },
+            "neutral": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 15
+            },
+            "positive": {
+              "precision": 0.7913,
+              "recall": 0.7982,
+              "f1": 0.7948,
+              "support": 114
+            }
+          },
+          "confusion_matrix": {
+            "labels": [
+              "negative",
+              "neutral",
+              "positive"
+            ],
+            "rows_actual_cols_predicted": [
+              [
+                147,
+                2,
+                21
+              ],
+              [
+                12,
+                0,
+                3
+              ],
+              [
+                21,
+                2,
+                91
+              ]
+            ]
+          },
+          "winner_minus_this_ci95": [
+            0.0115,
+            0.1534
+          ]
+        },
+        "Hybrid (TF-IDF + VADER)": {
+          "macro_f1": 0.6262,
+          "macro_f1_ci95": [
+            0.5564,
+            0.7005
+          ],
+          "accuracy": 0.8127,
+          "accuracy_ci95": [
+            0.7691,
+            0.8562
+          ],
+          "per_class": {
+            "negative": {
+              "precision": 0.8596,
+              "recall": 0.8647,
+              "f1": 0.8622,
+              "support": 170
+            },
+            "neutral": {
+              "precision": 0.1875,
+              "recall": 0.2,
+              "f1": 0.1935,
+              "support": 15
+            },
+            "positive": {
+              "precision": 0.8304,
+              "recall": 0.8158,
+              "f1": 0.823,
+              "support": 114
+            }
+          },
+          "confusion_matrix": {
+            "labels": [
+              "negative",
+              "neutral",
+              "positive"
+            ],
+            "rows_actual_cols_predicted": [
+              [
+                147,
+                7,
+                16
+              ],
+              [
+                9,
+                3,
+                3
+              ],
+              [
+                15,
+                6,
+                93
+              ]
+            ]
+          },
+          "winner_minus_this_ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "Original Naive Bayes recipe": {
+          "macro_f1": 0.5557,
+          "macro_f1_ci95": [
+            0.5258,
+            0.5832
+          ],
+          "accuracy": 0.8194,
+          "accuracy_ci95": [
+            0.7759,
+            0.8629
+          ],
+          "per_class": {
+            "negative": {
+              "precision": 0.795,
+              "recall": 0.9353,
+              "f1": 0.8595,
+              "support": 170
+            },
+            "neutral": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 15
+            },
+            "positive": {
+              "precision": 0.8687,
+              "recall": 0.7544,
+              "f1": 0.8075,
+              "support": 114
+            }
+          },
+          "confusion_matrix": {
+            "labels": [
+              "negative",
+              "neutral",
+              "positive"
+            ],
+            "rows_actual_cols_predicted": [
+              [
+                159,
+                0,
+                11
+              ],
+              [
+                13,
+                0,
+                2
+              ],
+              [
+                28,
+                0,
+                86
+              ]
+            ]
+          },
+          "winner_minus_this_ci95": [
+            -0.0002,
+            0.1448
+          ]
+        }
+      }
+    },
+    "test_plus_short_reviews": {
+      "n_test": 358,
+      "models": {
+        "Majority class": {
+          "macro_f1": 0.2247,
+          "macro_f1_ci95": [
+            0.2095,
+            0.2397
+          ],
+          "accuracy": 0.5084,
+          "accuracy_ci95": [
+            0.4581,
+            0.5615
+          ],
+          "per_class": {
+            "negative": {
+              "precision": 0.5084,
+              "recall": 1.0,
+              "f1": 0.6741,
+              "support": 182
+            },
+            "neutral": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 16
+            },
+            "positive": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 160
+            }
+          },
+          "confusion_matrix": {
+            "labels": [
+              "negative",
+              "neutral",
+              "positive"
+            ],
+            "rows_actual_cols_predicted": [
+              [
+                182,
+                0,
+                0
+              ],
+              [
+                16,
+                0,
+                0
+              ],
+              [
+                160,
+                0,
+                0
+              ]
+            ]
+          },
+          "winner_minus_this_ci95": [
+            0.3373,
+            0.4683
+          ]
+        },
+        "VADER": {
+          "macro_f1": 0.4931,
+          "macro_f1_ci95": [
+            0.4474,
+            0.5398
+          ],
+          "accuracy": 0.5922,
+          "accuracy_ci95": [
+            0.5391,
+            0.6425
+          ],
+          "per_class": {
+            "negative": {
+              "precision": 0.8952,
+              "recall": 0.5165,
+              "f1": 0.6551,
+              "support": 182
+            },
+            "neutral": {
+              "precision": 0.0737,
+              "recall": 0.4375,
+              "f1": 0.1261,
+              "support": 16
+            },
+            "positive": {
+              "precision": 0.7025,
+              "recall": 0.6937,
+              "f1": 0.6981,
+              "support": 160
+            }
+          },
+          "confusion_matrix": {
+            "labels": [
+              "negative",
+              "neutral",
+              "positive"
+            ],
+            "rows_actual_cols_predicted": [
+              [
+                94,
+                46,
+                42
+              ],
+              [
+                4,
+                7,
+                5
+              ],
+              [
+                7,
+                42,
+                111
+              ]
+            ]
+          },
+          "winner_minus_this_ci95": [
+            0.0594,
+            0.2108
+          ]
+        },
+        "Naive Bayes": {
+          "macro_f1": 0.5866,
+          "macro_f1_ci95": [
+            0.5377,
+            0.6501
+          ],
+          "accuracy": 0.8128,
+          "accuracy_ci95": [
+            0.7737,
+            0.852
+          ],
+          "per_class": {
+            "negative": {
+              "precision": 0.7793,
+              "recall": 0.9121,
+              "f1": 0.8405,
+              "support": 182
+            },
+            "neutral": {
+              "precision": 0.1429,
+              "recall": 0.0625,
+              "f1": 0.087,
+              "support": 16
+            },
+            "positive": {
+              "precision": 0.8986,
+              "recall": 0.775,
+              "f1": 0.8322,
+              "support": 160
+            }
+          },
+          "confusion_matrix": {
+            "labels": [
+              "negative",
+              "neutral",
+              "positive"
+            ],
+            "rows_actual_cols_predicted": [
+              [
+                166,
+                3,
+                13
+              ],
+              [
+                14,
+                1,
+                1
+              ],
+              [
+                33,
+                3,
+                124
+              ]
+            ]
+          },
+          "winner_minus_this_ci95": [
+            -0.0534,
+            0.1248
+          ]
+        },
+        "Logistic Regression": {
+          "macro_f1": 0.5803,
+          "macro_f1_ci95": [
+            0.5371,
+            0.6401
+          ],
+          "accuracy": 0.8045,
+          "accuracy_ci95": [
+            0.7626,
+            0.8464
+          ],
+          "per_class": {
+            "negative": {
+              "precision": 0.8182,
+              "recall": 0.8407,
+              "f1": 0.8293,
+              "support": 182
+            },
+            "neutral": {
+              "precision": 0.0833,
+              "recall": 0.0625,
+              "f1": 0.0714,
+              "support": 16
+            },
+            "positive": {
+              "precision": 0.8428,
+              "recall": 0.8375,
+              "f1": 0.8401,
+              "support": 160
+            }
+          },
+          "confusion_matrix": {
+            "labels": [
+              "negative",
+              "neutral",
+              "positive"
+            ],
+            "rows_actual_cols_predicted": [
+              [
+                153,
+                7,
+                22
+              ],
+              [
+                12,
+                1,
+                3
+              ],
+              [
+                22,
+                4,
+                134
+              ]
+            ]
+          },
+          "winner_minus_this_ci95": [
+            -0.0022,
+            0.1044
+          ]
+        },
+        "Linear SVM": {
+          "macro_f1": 0.5535,
+          "macro_f1_ci95": [
+            0.5269,
+            0.578
+          ],
+          "accuracy": 0.8045,
+          "accuracy_ci95": [
+            0.7626,
+            0.8464
+          ],
+          "per_class": {
+            "negative": {
+              "precision": 0.8138,
+              "recall": 0.8407,
+              "f1": 0.827,
+              "support": 182
+            },
+            "neutral": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 16
+            },
+            "positive": {
+              "precision": 0.8232,
+              "recall": 0.8438,
+              "f1": 0.8333,
+              "support": 160
+            }
+          },
+          "confusion_matrix": {
+            "labels": [
+              "negative",
+              "neutral",
+              "positive"
+            ],
+            "rows_actual_cols_predicted": [
+              [
+                153,
+                4,
+                25
+              ],
+              [
+                12,
+                0,
+                4
+              ],
+              [
+                23,
+                2,
+                135
+              ]
+            ]
+          },
+          "winner_minus_this_ci95": [
+            0.0119,
+            0.1388
+          ]
+        },
+        "Hybrid (TF-IDF + VADER)": {
+          "macro_f1": 0.6259,
+          "macro_f1_ci95": [
+            0.5628,
+            0.6953
+          ],
+          "accuracy": 0.8184,
+          "accuracy_ci95": [
+            0.7765,
+            0.8603
+          ],
+          "per_class": {
+            "negative": {
+              "precision": 0.8547,
+              "recall": 0.8407,
+              "f1": 0.8476,
+              "support": 182
+            },
+            "neutral": {
+              "precision": 0.1667,
+              "recall": 0.1875,
+              "f1": 0.1765,
+              "support": 16
+            },
+            "positive": {
+              "precision": 0.8509,
+              "recall": 0.8562,
+              "f1": 0.8536,
+              "support": 160
+            }
+          },
+          "confusion_matrix": {
+            "labels": [
+              "negative",
+              "neutral",
+              "positive"
+            ],
+            "rows_actual_cols_predicted": [
+              [
+                153,
+                9,
+                20
+              ],
+              [
+                9,
+                3,
+                4
+              ],
+              [
+                17,
+                6,
+                137
+              ]
+            ]
+          },
+          "winner_minus_this_ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "Original Naive Bayes recipe": {
+          "macro_f1": 0.551,
+          "macro_f1_ci95": [
+            0.5242,
+            0.5755
+          ],
+          "accuracy": 0.8101,
+          "accuracy_ci95": [
+            0.7682,
+            0.8492
+          ],
+          "per_class": {
+            "negative": {
+              "precision": 0.7623,
+              "recall": 0.9341,
+              "f1": 0.8395,
+              "support": 182
+            },
+            "neutral": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 16
+            },
+            "positive": {
+              "precision": 0.8889,
+              "recall": 0.75,
+              "f1": 0.8136,
+              "support": 160
+            }
+          },
+          "confusion_matrix": {
+            "labels": [
+              "negative",
+              "neutral",
+              "positive"
+            ],
+            "rows_actual_cols_predicted": [
+              [
+                170,
+                0,
+                12
+              ],
+              [
+                13,
+                0,
+                3
+              ],
+              [
+                40,
+                0,
+                120
+              ]
+            ]
+          },
+          "winner_minus_this_ci95": [
+            0.0108,
+            0.1439
+          ]
+        }
+      }
+    }
+  }
+}

@@ -10,17 +10,17 @@
   <div>
     <form method="POST" action="/analyze" class="analyze-form">
       <div class="form-group">
-        <label>Which app is this review for?</label>
-        <select name="app_name">
-          <option value="GCash" {% if result and result.app_name == 'GCash' %}selected{% endif %}>💙 GCash</option>
-          <option value="Maya"  {% if result and result.app_name == 'Maya'  %}selected{% endif %}>💚 Maya</option>
-          <option value="Grab"  {% if result and result.app_name == 'Grab'  %}selected{% endif %}>🟢 Grab</option>
-          <option value="Other">Other</option>
+        <label for="app-name">Which app is this review for?</label>
+        <select name="app_name" id="app-name">
+          <option value="GCash" {% if app_name == 'GCash' %}selected{% endif %}>💙 GCash</option>
+          <option value="Maya"  {% if app_name == 'Maya'  %}selected{% endif %}>💚 Maya</option>
+          <option value="Grab"  {% if app_name == 'Grab'  %}selected{% endif %}>🟢 Grab</option>
+          <option value="Other" {% if app_name == 'Other' and review %}selected{% endif %}>Other</option>
         </select>
       </div>
       <div class="form-group">
-        <label>Paste the review here</label>
-        <textarea name="review" id="review-input" placeholder="e.g. The app crashes every time I try to send money. So frustrating!" maxlength="1000">{% if result %}{{ result.review }}{% endif %}</textarea>
+        <label for="review-input">Paste the review here</label>
+        <textarea name="review" id="review-input" placeholder="e.g. The app crashes every time I try to send money. So frustrating!" maxlength="1000">{{ review }}</textarea>
         <div class="char-count"><span id="char-count">0</span> / 1000 characters</div>
       </div>
       <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center; font-size:16px;">
@@ -39,7 +39,9 @@
   </div>
 
   <div class="result-panel">
-    {% if not result %}
+    {% if error %}
+    <div class="error-card" role="alert"><strong>We couldn't analyze that.</strong> {{ error }}</div>
+    {% elif not result %}
     <div class="result-empty">
       <div class="icon">💬</div>
       <p>Your result will show up here!</p>
@@ -56,16 +58,13 @@
         </div>
         <div class="verdict-label {{ result.label }}">{{ result.label }}</div>
         <div class="verdict-meta">
-          App: <strong>{{ result.app_name }}</strong> &bull;
-          Confidence: <strong>{{ "%.1f"|format(result.confidence * 100) }}%</strong> &bull;
-          <span class="agree-badge {% if result.agreed %}yes{% else %}no{% endif %}">
-            {% if result.agreed %}✓ Both models agreed{% else %}⚡ Tiebreak was used{% endif %}
-          </span>
+          App: <strong>{{ app_name }}</strong> &bull;
+          Model score: <strong>{{ "%.1f"|format(result.confidence * 100) }}%</strong>
         </div>
       </div>
 
       <div class="breakdown-card mt-16">
-        <h4>VADER — Word-based scores</h4>
+        <h4>VADER — Word-based scores (one of the model's inputs)</h4>
         {% for key, val in [('Positive', result.vader.pos), ('Neutral', result.vader.neu), ('Negative', result.vader.neg)] %}
         <div class="score-row">
           <span class="name">{{ key }}</span>
@@ -77,13 +76,13 @@
         </div>
         {% endfor %}
         <p style="font-size:13px; color:var(--text2); margin-top:10px;">
-          Overall score: <strong>{{ result.vader.compound }}</strong> → VADER says this is <strong>{{ result.vader.label }}</strong>
+          Overall VADER score: <strong>{{ result.vader.compound }}</strong> (from -1 very negative to +1 very positive)
         </p>
       </div>
 
       <div class="breakdown-card mt-16">
-        <h4>Naive Bayes — Learned probabilities</h4>
-        {% for label, prob in result.naive_bayes.probabilities.items() %}
+        <h4>Final model — Score for each sentiment</h4>
+        {% for label, prob in result.probabilities.items() %}
         <div class="score-row">
           <span class="name">{{ label }}</span>
           <div class="score-bar-bg">
@@ -94,24 +93,7 @@
         </div>
         {% endfor %}
         <p style="font-size:13px; color:var(--text2); margin-top:10px;">
-          NB says this is <strong>{{ result.naive_bayes.label }}</strong>
-        </p>
-      </div>
-
-      <div class="breakdown-card mt-16">
-        <h4>How the final decision was made</h4>
-        <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; text-align:center;">
-          <div style="background:var(--bg3); border-radius:var(--r2); padding:16px;">
-            <div style="font-size:26px; font-weight:800; color:var(--accent);">{{ "%.0f"|format(result.weights.vader * 100) }}%</div>
-            <div style="font-size:12px; color:var(--text2); font-weight:700;">VADER's vote weight</div>
-          </div>
-          <div style="background:var(--bg3); border-radius:var(--r2); padding:16px;">
-            <div style="font-size:26px; font-weight:800; color:var(--blue);">{{ "%.0f"|format(result.weights.nb * 100) }}%</div>
-            <div style="font-size:12px; color:var(--text2); font-weight:700;">Naive Bayes vote weight</div>
-          </div>
-        </div>
-        <p style="font-size:13px; color:var(--text2); margin-top:12px; line-height:1.6;">
-          The model with the higher weight gets more say. If they disagree, the heavier model wins the tiebreak.
+          The highest score wins. The model reads the words and VADER's scores together. It rarely gets neutral reviews right, so treat those with care.
         </p>
       </div>
 

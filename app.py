@@ -1,97 +1,48 @@
-from flask import Flask, render_template, request, jsonify
-import pickle
-import os
-import re
-import json
-import numpy as np
-from vaderSentiment.vaderSentiment import SentimentIntensityAnalyzer
+from pathlib import Path
+
+import joblib
+from flask import Flask, jsonify, render_template, request
+
+from ml.models import vader_scores
 
 app = Flask(__name__)
 
-# ── Load model files ──────────────────────────────────────────────────────────
-MODEL_DIR = os.path.join(os.path.dirname(__file__), 'model')
-
-def load_models():
-    with open(os.path.join(MODEL_DIR, 'nb_model.pkl'), 'rb') as f:
-        nb = pickle.load(f)
-    with open(os.path.join(MODEL_DIR, 'tfidf_vectorizer.pkl'), 'rb') as f:
-        tfidf = pickle.load(f)
-    with open(os.path.join(MODEL_DIR, 'label_encoder.pkl'), 'rb') as f:
-        le = pickle.load(f)
-    with open(os.path.join(MODEL_DIR, 'hybrid_weights.pkl'), 'rb') as f:
-        weights = pickle.load(f)
-    return nb, tfidf, le, weights
+MODEL_PATH = Path(__file__).parent / 'model' / 'sentiment_model.joblib'
+MAX_CHARS = 1000
+NO_MODEL = 'The model file is missing, so reviews cannot be analyzed right now.'
 
 try:
-    nb_model, tfidf_vec, label_enc, hybrid_weights = load_models()
-    MODEL_LOADED = True
+    model = joblib.load(MODEL_PATH)
 except Exception as e:
-    print(f"[WARNING] Model not loaded: {e}")
-    MODEL_LOADED = False
+    app.logger.error('Model not loaded: %s', e)
+    model = None
 
-analyzer = SentimentIntensityAnalyzer()
 
 # ── Helpers ───────────────────────────────────────────────────────────────────
-def clean_text(text):
-    text = str(text).lower()
-    text = re.sub(r'http\S+|www\S+', '', text)
-    text = re.sub(r"[^a-z0-9\s!?.,']", ' ', text)
-    text = re.sub(r'\s+', ' ', text).strip()
-    return text
+def check_review(review):
+    """Returns an error message for the user, or None if the review is usable."""
+    if not isinstance(review, str) or not review.strip():
+        return 'Please enter a review first.'
+    if len(review) > MAX_CHARS:
+        return f'Please keep the review under {MAX_CHARS} characters.'
+    return None
 
-def vader_score_to_label(compound):
-    if compound >= 0.05:   return 2  # positive
-    elif compound <= -0.05: return 0  # negative
-    else:                   return 1  # neutral
 
-def hybrid_predict_single(text):
-    cleaned = clean_text(text)
-
-    # VADER
-    scores   = analyzer.polarity_scores(cleaned)
-    compound = scores['compound']
-    v_label  = vader_score_to_label(compound)
-
-    # Naive Bayes
-    tfidf_feat = tfidf_vec.transform([cleaned])
-    nb_label   = nb_model.predict(tfidf_feat)[0]
-    nb_proba   = nb_model.predict_proba(tfidf_feat)[0]
-
-    w_vader = hybrid_weights['vader']
-    w_nb    = hybrid_weights['nb']
-
-    if v_label == nb_label:
-        final_label = v_label
-    else:
-        final_label = v_label if w_vader >= w_nb else nb_label
-
-    label_name = label_enc.inverse_transform([final_label])[0]
-    classes    = list(label_enc.classes_)
-
+def predict(review):
+    """Plain Python types only, so the result can always be sent as JSON."""
+    scores = [float(p) for p in model.predict_proba([review])[0]]
+    probabilities = dict(zip([str(c) for c in model.classes_], scores))
+    label = max(probabilities, key=probabilities.get)
     return {
-        'label':      label_name,
-        'vader': {
-            'compound': round(compound, 4),
-            'pos':      round(scores['pos'], 4),
-            'neu':      round(scores['neu'], 4),
-            'neg':      round(scores['neg'], 4),
-            'label':    label_enc.inverse_transform([v_label])[0],
-        },
-        'naive_bayes': {
-            'label':       label_enc.inverse_transform([nb_label])[0],
-            'probabilities': {
-                classes[i]: round(float(nb_proba[i]), 4) for i in range(len(classes))
-            }
-        },
-        'weights': {
-            'vader': round(w_vader, 4),
-            'nb':    round(w_nb, 4),
-        },
-        'agreed': v_label == nb_label,
-        'confidence': round(float(max(nb_proba)), 4),
+        'label': label,
+        'confidence': round(probabilities[label], 4),
+        'probabilities': {k: round(v, 4) for k, v in probabilities.items()},
+        'vader': vader_scores(review),
+        'recommendation': get_recommendation(label),
     }
 
-def get_recommendation(label, app_name=None):
+
+def get_recommendation(label):
     recs = {
         'positive': {
             'decision':       'Satisfied user — app is performing well.',
@@ -126,30 +77,34 @@ def model_page():
 
 @app.route('/analyze', methods=['GET', 'POST'])
 def analyze():
-    result = None
-    if request.method == 'POST':
-        review_text = request.form.get('review', '').strip()
-        app_name    = request.form.get('app_name', 'Unknown')
-        if review_text and MODEL_LOADED:
-            result              = hybrid_predict_single(review_text)
-            result['review']    = review_text
-            result['app_name']  = app_name
-            result['recommendation'] = get_recommendation(result['label'], app_name)
-    return render_template('analyze.html', result=result, model_loaded=MODEL_LOADED)
+    review = request.form.get('review', '').strip()
+    app_name = request.form.get('app_name', 'Other')
+    result, error, status = None, None, 200
+    if model is None:
+        error, status = NO_MODEL, 503
+    elif request.method == 'POST':
+        error = check_review(review)
+        if error:
+            status = 400
+        else:
+            result = predict(review)
+    return render_template('analyze.html', result=result, error=error,
+                           review=review, app_name=app_name), status
+
 
 @app.route('/api/analyze', methods=['POST'])
 def api_analyze():
-    data        = request.get_json()
-    review_text = data.get('review', '').strip()
-    app_name    = data.get('app_name', 'Unknown')
-    if not review_text:
-        return jsonify({'error': 'No review text provided'}), 400
-    if not MODEL_LOADED:
-        return jsonify({'error': 'Model not loaded'}), 500
-    result             = hybrid_predict_single(review_text)
-    result['app_name'] = app_name
-    result['recommendation'] = get_recommendation(result['label'])
-    return jsonify(result)
+    data = request.get_json(silent=True)
+    if not isinstance(data, dict):
+        return jsonify({'error': 'Send JSON like {"review": "...", "app_name": "GCash"}'}), 400
+    review = data.get('review')
+    error = check_review(review)
+    if error:
+        return jsonify({'error': error}), 400
+    if model is None:
+        return jsonify({'error': NO_MODEL}), 503
+    return jsonify({**predict(review.strip()), 'app_name': data.get('app_name', 'Other')})
+
 
 @app.route('/results')
 def results():
