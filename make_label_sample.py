@@ -1,0 +1,50 @@
+"""PHASE 3, STEP 5. Pick 100 random 1-2 star reviews to label by hand.
+
+    python make_label_sample.py pick     choose the reviews (done BEFORE writing theme rules)
+    python make_label_sample.py write    write the blank CSV with personal details removed
+
+The rules are written without looking at these 100, so the agreement score is honest.
+"""
+import sys
+from pathlib import Path
+
+import pandas as pd
+
+from compare_apps import load, main_window
+
+SEED = 2026
+SIZES = {"GCash": 40, "Maya": 40, "Grab (all countries)": 20}
+IDS = Path("data/labeling/sample_ids.csv")
+SHEET = Path("data/labeling/reviews_to_label.csv")
+
+
+def low_star_reviews():
+    df = main_window(load())
+    return df[df["stars"] <= 2]
+
+
+def pick():
+    if IDS.exists():
+        sys.exit("The sample already exists. Picking again would break the hold-out.")
+    low = low_star_reviews()
+    parts = [low[low["app"] == app].sample(n, random_state=SEED) for app, n in SIZES.items()]
+    sample = pd.concat(parts).sample(frac=1, random_state=SEED)  # shuffle the apps together
+    sample.insert(0, "number", range(1, len(sample) + 1))
+    IDS.parent.mkdir(parents=True, exist_ok=True)
+    sample[["number", "review_id"]].to_csv(IDS, index=False)
+    print("Picked", len(sample), "from", low.groupby("app").size().to_dict())
+
+
+def write():
+    from ml.privacy import redact
+    if SHEET.exists():
+        sys.exit("The sheet already exists. Not overwriting it, in case it holds your labels.")
+    sample = pd.read_csv(IDS).merge(low_star_reviews(), on="review_id", validate="one_to_one")
+    sheet = pd.DataFrame({"number": sample["number"], "app": sample["app"],
+                          "review": sample["review"].map(redact), "themes": "", "notes": ""})
+    sheet.to_csv(SHEET, index=False, encoding="utf-8-sig")  # utf-8-sig: Excel shows emoji correctly
+    print("Wrote", SHEET, len(sheet), "rows")
+
+
+if __name__ == "__main__":
+    {"pick": pick, "write": write}[sys.argv[1]]()
