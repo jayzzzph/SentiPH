@@ -1,0 +1,535 @@
+{
+  "method": "Themes were grouped by keyword rules and not checked by hand.",
+  "examples_note": "Examples are reworded and shortened, so the writers can't be found.",
+  "dates": "Oct 25 - Nov 21 and Dec 1 - 23, 2026",
+  "apps": {
+    "GCash": {
+      "low_star_reviews": 4411,
+      "no_theme_found": 1148,
+      "no_theme_pct": 26.0,
+      "themes": [
+        {
+          "theme": "CRASH_BUG",
+          "name": "Crashes, errors and slowness",
+          "reviews": 1272,
+          "pct": 28.8,
+          "low": 27.4,
+          "high": 30.4,
+          "examples": [
+            "The app is laggy and shows an error whatever I do.",
+            "It keeps stopping ever since I updated it."
+          ]
+        },
+        {
+          "theme": "LOGIN",
+          "name": "Can't open the app or log in",
+          "reviews": 857,
+          "pct": 19.4,
+          "low": 18.2,
+          "high": 20.8,
+          "examples": [
+            "Out of nowhere, it stopped letting me in.",
+            "Changing the MPIN fails and I just get a busy-system notice."
+          ]
+        },
+        {
+          "theme": "VERIFY",
+          "name": "Registration and ID checks",
+          "reviews": 588,
+          "pct": 13.3,
+          "low": 12.3,
+          "high": 14.4,
+          "examples": [
+            "Rejected five times, even with several government IDs.",
+            "The face scan failed though I followed every step."
+          ]
+        },
+        {
+          "theme": "UPDATE_DEVICE",
+          "name": "Update or phone problems",
+          "reviews": 416,
+          "pct": 9.4,
+          "low": 8.0,
+          "high": 11.0,
+          "examples": [
+            "It always asks for an update, so it's hard to open.",
+            "It says my phone isn't secure each time I need it."
+          ]
+        },
+        {
+          "theme": "OTP_CODE",
+          "name": "One-time codes",
+          "reviews": 385,
+          "pct": 8.7,
+          "low": 7.6,
+          "high": 10.0,
+          "examples": [
+            "Two days now and still no OTP.",
+            "The code never arrives, even after I did every step."
+          ]
+        },
+        {
+          "theme": "SUPPORT",
+          "name": "Customer support",
+          "reviews": 367,
+          "pct": 8.3,
+          "low": 7.6,
+          "high": 9.1
+        },
+        {
+          "theme": "PAYMENT_FAIL",
+          "name": "Failed or late payments and transfers",
+          "reviews": 284,
+          "pct": 6.4,
+          "low": 5.5,
+          "high": 7.5
+        },
+        {
+          "theme": "MISSING_MONEY",
+          "name": "Missing money or unapproved charges",
+          "reviews": 237,
+          "pct": 5.4,
+          "low": 4.6,
+          "high": 6.1
+        },
+        {
+          "theme": "PROMO_REWARDS",
+          "name": "Promos, ads and notifications",
+          "reviews": 132,
+          "pct": 3.0,
+          "low": 2.5,
+          "high": 3.5
+        },
+        {
+          "theme": "LOAN_CREDIT",
+          "name": "Loans and credit",
+          "reviews": 108,
+          "pct": 2.4,
+          "low": 2.0,
+          "high": 2.9
+        },
+        {
+          "theme": "RESTRICTED",
+          "name": "Accounts blocked or on hold",
+          "reviews": 88,
+          "pct": 2.0,
+          "low": 1.6,
+          "high": 2.4
+        },
+        {
+          "theme": "SCAM_ONLY",
+          "name": "\"Scam\" or theft claims with no details",
+          "reviews": 40,
+          "pct": 0.9,
+          "low": 0.7,
+          "high": 1.2
+        },
+        {
+          "theme": "FEES_PRICES",
+          "name": "Fees and prices",
+          "reviews": 37,
+          "pct": 0.8,
+          "low": 0.6,
+          "high": 1.1
+        }
+      ],
+      "top5": [
+        "CRASH_BUG",
+        "LOGIN",
+        "VERIFY",
+        "UPDATE_DEVICE",
+        "OTP_CODE"
+      ],
+      "getting_in": {
+        "reviews": 1718,
+        "pct": 38.9,
+        "low": 37.3,
+        "high": 40.7
+      },
+      "restricted_change": {
+        "before": {
+          "reviews": 39,
+          "pct": 1.7,
+          "low": 1.1,
+          "high": 2.3
+        },
+        "after": {
+          "reviews": 49,
+          "pct": 2.4,
+          "low": 1.8,
+          "high": 3.0
+        },
+        "change_points": {
+          "points": 0.7,
+          "low": -0.2,
+          "high": 1.5
+        }
+      }
+    },
+    "Maya": {
+      "low_star_reviews": 920,
+      "no_theme_found": 207,
+      "no_theme_pct": 22.5,
+      "themes": [
+        {
+          "theme": "LOGIN",
+          "name": "Can't open the app or log in",
+          "reviews": 244,
+          "pct": 26.5,
+          "low": 23.4,
+          "high": 29.9,
+          "examples": [
+            "Locked out for nearly two weeks by error 1119.",
+            "It won't log me in even with the right password."
+          ]
+        },
+        {
+          "theme": "CRASH_BUG",
+          "name": "Crashes, errors and slowness",
+          "reviews": 174,
+          "pct": 18.9,
+          "low": 17.1,
+          "high": 21.0,
+          "examples": [
+            "It loads so long that I have to force it closed.",
+            "Crashing is constant, whatever I do with it."
+          ]
+        },
+        {
+          "theme": "SUPPORT",
+          "name": "Customer support",
+          "reviews": 171,
+          "pct": 18.6,
+          "low": 15.8,
+          "high": 21.3,
+          "examples": [
+            "The AI assistant can't help with my problem.",
+            "I can't reach customer service and my money is inside."
+          ]
+        },
+        {
+          "theme": "OTP_CODE",
+          "name": "One-time codes",
+          "reviews": 83,
+          "pct": 9.0,
+          "low": 7.1,
+          "high": 11.1,
+          "examples": [
+            "I like it, though codes take far too long to come.",
+            "Locked out, since the code never gets sent."
+          ]
+        },
+        {
+          "theme": "RESTRICTED",
+          "name": "Accounts blocked or on hold",
+          "reviews": 75,
+          "pct": 8.2,
+          "low": 5.2,
+          "high": 11.8,
+          "examples": [
+            "My account was restricted with no warning.",
+            "Restricted for weeks and I did nothing wrong."
+          ]
+        },
+        {
+          "theme": "UPDATE_DEVICE",
+          "name": "Update or phone problems",
+          "reviews": 67,
+          "pct": 7.3,
+          "low": 5.7,
+          "high": 8.9
+        },
+        {
+          "theme": "VERIFY",
+          "name": "Registration and ID checks",
+          "reviews": 65,
+          "pct": 7.1,
+          "low": 5.4,
+          "high": 8.8
+        },
+        {
+          "theme": "PAYMENT_FAIL",
+          "name": "Failed or late payments and transfers",
+          "reviews": 65,
+          "pct": 7.1,
+          "low": 5.5,
+          "high": 8.6
+        },
+        {
+          "theme": "LOAN_CREDIT",
+          "name": "Loans and credit",
+          "reviews": 64,
+          "pct": 7.0,
+          "low": 5.4,
+          "high": 8.7
+        },
+        {
+          "theme": "PROMO_REWARDS",
+          "name": "Promos, ads and notifications",
+          "reviews": 62,
+          "pct": 6.7,
+          "low": 5.2,
+          "high": 8.4
+        },
+        {
+          "theme": "MISSING_MONEY",
+          "name": "Missing money or unapproved charges",
+          "reviews": 44,
+          "pct": 4.8,
+          "low": 3.5,
+          "high": 6.2
+        },
+        {
+          "theme": "SCAM_ONLY",
+          "name": "\"Scam\" or theft claims with no details",
+          "reviews": 17,
+          "pct": 1.8,
+          "low": 0.9,
+          "high": 3.0
+        },
+        {
+          "theme": "FEES_PRICES",
+          "name": "Fees and prices",
+          "reviews": 17,
+          "pct": 1.8,
+          "low": 1.0,
+          "high": 2.7
+        }
+      ],
+      "top5": [
+        "LOGIN",
+        "CRASH_BUG",
+        "SUPPORT",
+        "OTP_CODE",
+        "RESTRICTED"
+      ],
+      "getting_in": {
+        "reviews": 404,
+        "pct": 43.9,
+        "low": 39.4,
+        "high": 48.9
+      },
+      "restricted_change": {
+        "before": {
+          "reviews": 17,
+          "pct": 3.8,
+          "low": 1.6,
+          "high": 7.1
+        },
+        "after": {
+          "reviews": 58,
+          "pct": 12.3,
+          "low": 7.6,
+          "high": 17.8
+        },
+        "change_points": {
+          "points": 8.5,
+          "low": 2.8,
+          "high": 14.7
+        }
+      }
+    },
+    "Grab (all countries)": {
+      "low_star_reviews": 1248,
+      "no_theme_found": 336,
+      "no_theme_pct": 26.9,
+      "themes": [
+        {
+          "theme": "ORDER_BOOKING",
+          "name": "Orders, rides and maps",
+          "reviews": 531,
+          "pct": 42.5,
+          "low": 39.1,
+          "high": 45.9,
+          "examples": [
+            "Over an hour's wait, then my food order was cancelled.",
+            "They billed me as a no-show when it was the driver who didn't turn up."
+          ]
+        },
+        {
+          "theme": "SUPPORT",
+          "name": "Customer support",
+          "reviews": 250,
+          "pct": 20.0,
+          "low": 17.3,
+          "high": 22.8,
+          "examples": [
+            "The help bot is terrible; bring back real agents.",
+            "Support took about three weeks to answer."
+          ]
+        },
+        {
+          "theme": "DRIVER_RIDER",
+          "name": "Driver or rider behaviour",
+          "reviews": 192,
+          "pct": 15.4,
+          "low": 13.2,
+          "high": 17.6,
+          "examples": [
+            "Bookings get dropped by drivers right before pickup.",
+            "Five drivers in a row cancelled on me."
+          ]
+        },
+        {
+          "theme": "PROMO_REWARDS",
+          "name": "Promos, ads and notifications",
+          "reviews": 122,
+          "pct": 9.8,
+          "low": 8.0,
+          "high": 11.7,
+          "examples": [
+            "My voucher won't work on orders that should qualify.",
+            "The monthly voucher was suddenly removed."
+          ]
+        },
+        {
+          "theme": "FEES_PRICES",
+          "name": "Fees and prices",
+          "reviews": 109,
+          "pct": 8.7,
+          "low": 7.1,
+          "high": 10.4,
+          "examples": [
+            "The extra charge only appeared after I booked.",
+            "Fares go up whenever it rains."
+          ]
+        },
+        {
+          "theme": "CRASH_BUG",
+          "name": "Crashes, errors and slowness",
+          "reviews": 95,
+          "pct": 7.6,
+          "low": 6.0,
+          "high": 9.2
+        },
+        {
+          "theme": "MISSING_MONEY",
+          "name": "Missing money or unapproved charges",
+          "reviews": 57,
+          "pct": 4.6,
+          "low": 3.4,
+          "high": 5.8
+        },
+        {
+          "theme": "UPDATE_DEVICE",
+          "name": "Update or phone problems",
+          "reviews": 35,
+          "pct": 2.8,
+          "low": 2.0,
+          "high": 3.6
+        },
+        {
+          "theme": "PAYMENT_FAIL",
+          "name": "Failed or late payments and transfers",
+          "reviews": 31,
+          "pct": 2.5,
+          "low": 1.6,
+          "high": 3.4
+        },
+        {
+          "theme": "SCAM_ONLY",
+          "name": "\"Scam\" or theft claims with no details",
+          "reviews": 30,
+          "pct": 2.4,
+          "low": 1.6,
+          "high": 3.3
+        },
+        {
+          "theme": "VERIFY",
+          "name": "Registration and ID checks",
+          "reviews": 25,
+          "pct": 2.0,
+          "low": 1.2,
+          "high": 2.9
+        },
+        {
+          "theme": "RESTRICTED",
+          "name": "Accounts blocked or on hold",
+          "reviews": 25,
+          "pct": 2.0,
+          "low": 1.2,
+          "high": 2.9
+        },
+        {
+          "theme": "LOGIN",
+          "name": "Can't open the app or log in",
+          "reviews": 15,
+          "pct": 1.2,
+          "low": 0.6,
+          "high": 1.9
+        },
+        {
+          "theme": "LOAN_CREDIT",
+          "name": "Loans and credit",
+          "reviews": 12,
+          "pct": 1.0,
+          "low": 0.5,
+          "high": 1.6
+        },
+        {
+          "theme": "OTP_CODE",
+          "name": "One-time codes",
+          "reviews": 2,
+          "pct": 0.2,
+          "low": 0.0,
+          "high": 0.4
+        }
+      ],
+      "top5": [
+        "ORDER_BOOKING",
+        "SUPPORT",
+        "DRIVER_RIDER",
+        "PROMO_REWARDS",
+        "FEES_PRICES"
+      ],
+      "getting_in": {
+        "reviews": 65,
+        "pct": 5.2,
+        "low": 3.8,
+        "high": 6.6
+      },
+      "restricted_change": {
+        "before": {
+          "reviews": 7,
+          "pct": 1.1,
+          "low": 0.4,
+          "high": 1.9
+        },
+        "after": {
+          "reviews": 18,
+          "pct": 3.0,
+          "low": 1.6,
+          "high": 4.5
+        },
+        "change_points": {
+          "points": 1.9,
+          "low": 0.3,
+          "high": 3.6
+        }
+      }
+    }
+  },
+  "december_only_top5": {
+    "GCash": [
+      "CRASH_BUG",
+      "LOGIN",
+      "VERIFY",
+      "OTP_CODE",
+      "SUPPORT"
+    ],
+    "Maya": [
+      "LOGIN",
+      "SUPPORT",
+      "CRASH_BUG",
+      "RESTRICTED",
+      "PROMO_REWARDS"
+    ],
+    "Grab (all countries)": [
+      "ORDER_BOOKING",
+      "SUPPORT",
+      "DRIVER_RIDER",
+      "FEES_PRICES",
+      "PROMO_REWARDS"
+    ]
+  }
+}

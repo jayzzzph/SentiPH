@@ -1,0 +1,23 @@
+{
+  "GCash": {
+    "CRASH_BUG": ["The app is laggy and shows an error whatever I do.", "It keeps stopping ever since I updated it."],
+    "LOGIN": ["Out of nowhere, it stopped letting me in.", "Changing the MPIN fails and I just get a busy-system notice."],
+    "VERIFY": ["Rejected five times, even with several government IDs.", "The face scan failed though I followed every step."],
+    "UPDATE_DEVICE": ["It always asks for an update, so it's hard to open.", "It says my phone isn't secure each time I need it."],
+    "OTP_CODE": ["Two days now and still no OTP.", "The code never arrives, even after I did every step."]
+  },
+  "Maya": {
+    "LOGIN": ["Locked out for nearly two weeks by error 1119.", "It won't log me in even with the right password."],
+    "CRASH_BUG": ["It loads so long that I have to force it closed.", "Crashing is constant, whatever I do with it."],
+    "SUPPORT": ["The AI assistant can't help with my problem.", "I can't reach customer service and my money is inside."],
+    "OTP_CODE": ["I like it, though codes take far too long to come.", "Locked out, since the code never gets sent."],
+    "RESTRICTED": ["My account was restricted with no warning.", "Restricted for weeks and I did nothing wrong."]
+  },
+  "Grab (all countries)": {
+    "ORDER_BOOKING": ["Over an hour's wait, then my food order was cancelled.", "They billed me as a no-show when it was the driver who didn't turn up."],
+    "SUPPORT": ["The help bot is terrible; bring back real agents.", "Support took about three weeks to answer."],
+    "DRIVER_RIDER": ["Bookings get dropped by drivers right before pickup.", "Five drivers in a row cancelled on me."],
+    "PROMO_REWARDS": ["My voucher won't work on orders that should qualify.", "The monthly voucher was suddenly removed."],
+    "FEES_PRICES": ["The extra charge only appeared after I booked.", "Fares go up whenever it rains."]
+  }
+}

@@ -4,7 +4,7 @@
     python make_label_sample.py write    write the blank CSV with personal details removed
     python make_label_sample.py subset   cut the work to 50 random reviews from the 100
 
-The rules are written without looking at these 100, so the agreement score is honest.
+NOT USED IN THE RESULTS: the hand labeling was skipped, so no agreement score exists.
 """
 import sys
 from pathlib import Path

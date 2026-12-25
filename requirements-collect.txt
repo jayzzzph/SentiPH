@@ -1,2 +1,3 @@
 google-play-scraper==1.4.0  # only needed to collect reviews
 matplotlib==3.10.8  # only needed to redraw the chart
+langdetect==1.0.9  # only needed to pick out the English reviews

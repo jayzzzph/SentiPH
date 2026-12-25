@@ -5,6 +5,7 @@ from unittest.mock import patch
 
 import pandas as pd
 
+from analyze_themes import themes_of
 from compare_apps import main_window, wilson
 from ml.privacy import redact
 from ml.themes import find_themes
@@ -41,6 +42,12 @@ class ThemeTests(unittest.TestCase):
         both = find_themes("walang OTP kaya di ako maka log in", "Maya")
         self.assertTrue({"OTP_CODE", "LOGIN"} <= set(both))
         self.assertEqual(find_themes("bad app", "GCash"), [])
+
+    def test_scam_without_details_is_separate(self):
+        self.assertEqual(themes_of("scam app", "Maya"), ["SCAM_ONLY"])
+        for text in ["scam, they took my 5000", "nawala ang pera ko", "unauthorized transaction"]:
+            self.assertIn("MISSING_MONEY", themes_of(text, "GCash"))
+            self.assertNotIn("SCAM_ONLY", themes_of(text, "GCash"))
 
     def test_ride_themes_are_grab_only(self):
         text = "driver cancelled after a long wait"

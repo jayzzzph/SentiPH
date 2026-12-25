@@ -1,0 +1,207 @@
+{
+  "note": "NEWER REVIEWS: Phase 2 model, not retrained. Separate from metrics.json.",
+  "dates": "Oct 25 - Nov 21 and Dec 1 - 23, 2026",
+  "model_sha256": "3fac26cf5633c77a5a94a59b23a3e2f309f9c1c90ce6e0cbd8c1f09b0fae092a",
+  "steps": {
+    "english_feed_reviews": 14682,
+    "three_words_or_more": 10199,
+    "detected_as_english": 7208,
+    "not_in_old_data": 7062,
+    "repeated_texts_removed": 6902
+  },
+  "conflicting_rows_dropped": 76,
+  "conflicting_texts": 21,
+  "extra_copies_dropped": 84,
+  "class_counts": {
+    "negative": 4182,
+    "positive": 2333,
+    "neutral": 387
+  },
+  "models": {
+    "Majority class": {
+      "macro_f1": 0.2515,
+      "macro_f1_ci95": [
+        0.2484,
+        0.2545
+      ],
+      "accuracy": 0.6059,
+      "accuracy_ci95": [
+        0.5939,
+        0.6176
+      ],
+      "per_class": {
+        "negative": {
+          "precision": 0.6059,
+          "recall": 1.0,
+          "f1": 0.7546,
+          "support": 4182
+        },
+        "neutral": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 387
+        },
+        "positive": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 2333
+        }
+      },
+      "confusion_matrix": {
+        "labels": [
+          "negative",
+          "neutral",
+          "positive"
+        ],
+        "rows_actual_cols_predicted": [
+          [
+            4182,
+            0,
+            0
+          ],
+          [
+            387,
+            0,
+            0
+          ],
+          [
+            2333,
+            0,
+            0
+          ]
+        ]
+      },
+      "hybrid_minus_this_ci95": [
+        0.3168,
+        0.3409
+      ]
+    },
+    "VADER": {
+      "macro_f1": 0.4885,
+      "macro_f1_ci95": [
+        0.4783,
+        0.4983
+      ],
+      "accuracy": 0.6011,
+      "accuracy_ci95": [
+        0.589,
+        0.6124
+      ],
+      "per_class": {
+        "negative": {
+          "precision": 0.8767,
+          "recall": 0.5509,
+          "f1": 0.6767,
+          "support": 4182
+        },
+        "neutral": {
+          "precision": 0.0649,
+          "recall": 0.2532,
+          "f1": 0.1033,
+          "support": 387
+        },
+        "positive": {
+          "precision": 0.6323,
+          "recall": 0.7488,
+          "f1": 0.6856,
+          "support": 2333
+        }
+      },
+      "confusion_matrix": {
+        "labels": [
+          "negative",
+          "neutral",
+          "positive"
+        ],
+        "rows_actual_cols_predicted": [
+          [
+            2304,
+            993,
+            885
+          ],
+          [
+            158,
+            98,
+            131
+          ],
+          [
+            166,
+            420,
+            1747
+          ]
+        ]
+      },
+      "hybrid_minus_this_ci95": [
+        0.078,
+        0.1053
+      ]
+    },
+    "Frozen hybrid": {
+      "macro_f1": 0.5798,
+      "macro_f1_ci95": [
+        0.569,
+        0.5917
+      ],
+      "accuracy": 0.7959,
+      "accuracy_ci95": [
+        0.7866,
+        0.8051
+      ],
+      "per_class": {
+        "negative": {
+          "precision": 0.839,
+          "recall": 0.8673,
+          "f1": 0.8529,
+          "support": 4182
+        },
+        "neutral": {
+          "precision": 0.099,
+          "recall": 0.0801,
+          "f1": 0.0886,
+          "support": 387
+        },
+        "positive": {
+          "precision": 0.8098,
+          "recall": 0.7865,
+          "f1": 0.798,
+          "support": 2333
+        }
+      },
+      "confusion_matrix": {
+        "labels": [
+          "negative",
+          "neutral",
+          "positive"
+        ],
+        "rows_actual_cols_predicted": [
+          [
+            3627,
+            206,
+            349
+          ],
+          [
+            274,
+            31,
+            82
+          ],
+          [
+            422,
+            76,
+            1835
+          ]
+        ]
+      },
+      "hybrid_minus_this_ci95": [
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "neutral_reviews_scored_as": {
+    "negative": 274,
+    "positive": 82,
+    "neutral": 31
+  }
+}

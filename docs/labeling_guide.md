@@ -1,5 +1,7 @@
 # Labeling guide: complaint themes
 
+> **Status: not used.** The hand labeling was skipped, so the themes were grouped by keyword rules and not checked by hand. This guide is kept for the theme definitions.
+
 You have 100 reviews with 1 or 2 stars. Read each one and write its theme codes in the **themes** column.
 
 ## How to fill it in

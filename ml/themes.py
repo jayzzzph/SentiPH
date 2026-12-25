@@ -2,7 +2,7 @@
 
 A review gets every theme whose pattern it matches. NONE = no specific reason is
 given or no pattern matched, so the rules cannot tell those two apart.
-Rules were written from reviews outside the 100 hand-labeled ones.
+The rules were NOT checked by hand: a labeling sample was drawn but never used.
 """
 import re
 
