@@ -104,11 +104,11 @@ The pages have no Analyzer links until the Analyzer is online. To turn them on, 
 
 ## Credits
 
-- **People:** [FILL IN: who worked on this project, and what each person did]
-- **Original app:** [FILL IN: who made the first version, and any code or tutorial it was based on]
+- **People:** JC Legaspi, solo project.
+- **Original app:** SentiPH began as my final project for CS191-2P / CS193-3P in 2026.
 - **Reviews:** public Google Play reviews of GCash, Maya and Grab, collected with `google-play-scraper`
 - **Tools:** Flask, scikit-learn, pandas, NumPy, VADER, langdetect and Matplotlib
-- **AI help:** [FILL IN: how you used AI tools such as Claude, following your school's rules]
+- **AI help:** I used Claude Code to audit, rewrite and test this version, including the model, analysis, website and documentation. I set the goals, reviewed the results and approved each phase.
 
 ---
 

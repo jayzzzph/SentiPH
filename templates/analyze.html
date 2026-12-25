@@ -23,7 +23,7 @@
 
   <div class="result">
     {% if error %}
-    <div class="error" role="alert"><strong>We couldn't analyze that.</strong> {{ error }}</div>
+    <div class="error" role="alert"><strong>That couldn't be analyzed.</strong> {{ error }}</div>
     {% elif result %}
     <section id="result" tabindex="-1" aria-labelledby="verdict" data-label="{{ result.label }}">
       <h2 id="verdict">{% if result.sure_enough %}Probably {{ result.label }}{% else %}Not sure{% endif %}</h2>
