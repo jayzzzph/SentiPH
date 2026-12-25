@@ -24,8 +24,8 @@ except Exception as e:
 
 # ── Template helpers ──────────────────────────────────────────────────────────
 app.jinja_env.globals['site'] = SITE
-app.jinja_env.globals['repo_url'] = 'https://github.com/jayzzzph/sentiph'
-app.jinja_env.globals['public_url'] = 'https://jayzzzph.github.io/sentiph'  # link previews need full addresses
+app.jinja_env.globals['repo_url'] = 'https://github.com/jayzzzph/SentiPH'
+app.jinja_env.globals['public_url'] = 'https://jayzzzph.github.io/SentiPH'  # link previews need full addresses
 # Only export_static.py changes these two
 app.jinja_env.globals['analyzer_url'] = None
 app.jinja_env.globals['show_analyzer'] = True

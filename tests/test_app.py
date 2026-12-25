@@ -143,7 +143,7 @@ class ContentTests(unittest.TestCase):
         for url, page in self.pages.items():
             self.assertIn("Student project, not affiliated with GCash, Maya or Grab.", page, url)
             self.assertGreater(page.index("CS191-2P"), page.index("<footer"), url)
-            self.assertIn('Made by JC Legaspi. <a href="https://github.com/jayzzzph/sentiph">View the code on GitHub</a>',
+            self.assertIn('Made by JC Legaspi. <a href="https://github.com/jayzzzph/SentiPH">View the code on GitHub</a>',
                           page[page.index("<footer"):], url)
             self.assertIn("SentiPH began as a final project for CS191-2P and CS193-3P.", page, url)
         self.assertIn("paraphrased", self.pages["/findings"])
@@ -166,7 +166,7 @@ class ContentTests(unittest.TestCase):
             title = re.search("<title>(.*?)</title>", page).group(1)
             self.assertIn(f'property="og:title" content="{title}"', page)
             self.assertRegex(page, 'property="og:description" content="[^"]{40,}"')
-            self.assertIn('property="og:image" content="https://jayzzzph.github.io/sentiph/static/img/preview.png"', page)
+            self.assertIn('property="og:image" content="https://jayzzzph.github.io/SentiPH/static/img/preview.png"', page)
             self.assertIn('href="/static/img/favicon.svg"', page)
         png = (ROOT / "static/img/preview.png").read_bytes()
         self.assertEqual((int.from_bytes(png[16:20]), int.from_bytes(png[20:24])), (1200, 630))

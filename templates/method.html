@@ -14,7 +14,7 @@
     <li><strong>For the findings:</strong> {{ c.final_reviews|count }} reviews of GCash, Maya and Grab. After leaving out {{ site.gap_dates }}, when Maya's reviews are missing, the findings use {{ site.used_reviews.GCash|count }} for GCash, {{ site.used_reviews.Maya|count }} for Maya and {{ site.used_reviews[site.grab_name]|count }} for Grab.</li>
     <li><strong>For the model:</strong> an earlier set of {{ p.raw_rows|count }} reviews, cut to {{ p.final_rows|count }} after cleaning.</li>
   </ul>
-  <p>Usernames and photos were never saved in this project, and the raw reviews are not published.</p>
+  <p>The original dataset included usernames. They were removed before this version's analysis. The new collection never saved usernames or photos. No raw reviews are published.</p>
 
   <h2>Cleaning</h2>
   <ul>
@@ -48,7 +48,7 @@
 
 <section class="wrap band prose">
   <h2>Finding the complaint themes</h2>
-  <p>I wrote keyword rules in English, Tagalog and Taglish, then stopped changing them before counting. <strong>{{ site.rules_note }}</strong> Nobody has measured how often the rules are right, so the theme counts are estimates.</p>
+  <p>The keyword rules, in English, Tagalog and Taglish, were written with Claude Code's help and frozen before counting. <strong>{{ site.rules_note }}</strong> Nobody has measured how often the rules are right, so the theme counts are estimates.</p>
   <p>The 95% ranges come from resampling whole days, because reviews written on the same day are often about the same problem.</p>
 
   <h2 id="limits">Limitations</h2>
@@ -61,5 +61,8 @@
     <li><strong>Stars are imperfect labels.</strong> Some people write a complaint and give five stars.</li>
     <li><strong>The model doesn't work for neutral reviews.</strong> <a href="{{ url_for('model_page') }}#neutral">See the numbers</a></li>
   </ul>
+
+  <h2>AI help</h2>
+  <p>I used Claude Code to audit, rewrite and test this version, including the model, analysis, website and documentation. I set the goals, reviewed the results and approved each phase.</p>
 </section>
 {% endblock %}

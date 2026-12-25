@@ -2,6 +2,8 @@
 
 A data analysis of Google Play reviews for two Philippine e-wallets, with a small website and a sentiment model.
 
+**[View the live site](https://jayzzzph.github.io/SentiPH/)**
+
 > **The complaint themes were grouped by keyword rules and not checked by hand.** Nobody has measured how accurate the rules are, so treat every theme count as an estimate.
 
 ![SentiPH home page: the main finding beside a chart of GCash and Maya complaints](docs/home.png)
@@ -91,7 +93,7 @@ Collecting and analyzing reviews also needs `pip install -r requirements-collect
 
 ## Privacy
 
-- Usernames and photos were never saved in this project. Raw reviews are not published.
+- The original dataset included usernames. They were removed before this version's analysis. The new collection never saved usernames or photos. No raw reviews are published.
 - Example complaints on the site are paraphrased, so the writers can't be found.
 - The Analyzer doesn't save or log what you type. Text is sent in the request body, never in the web address.
 
