@@ -1,13 +1,15 @@
-"""The exported pages must say exactly what the app says. Only links and the wake-up note may differ."""
+"""The exported pages must say exactly what the app says. Only the links and the wake-up note may differ."""
 import re
 import tempfile
 import unittest
 from pathlib import Path
 
 import app as site
-from export_static import FILES, PAGES, PLACEHOLDER, ROOT, export
+from export_static import FILES, PAGES, ROOT, export
 
 LIVE = "https://analyzer.example.com/analyze"
+MENU = r'\s*<li><a href="/analyze">Analyzer</a></li>'
+BUTTON = r'\s*<a class="button" href="/analyze">Try the analyzer</a>'
 NOTE = r'\s*<p class="note wake-note">.*?</p>'
 
 
@@ -23,18 +25,24 @@ class ExportTests(unittest.TestCase):
     def back_to_app(self, text, analyzer):
         """Undo the only changes the export is allowed to make."""
         text = re.sub(NOTE, "", text, flags=re.S)
-        text = text.replace(f'href="{analyzer}"', 'href="/analyze"').replace('="static/', '="/static/')
+        if analyzer:
+            text = text.replace(f'href="{analyzer}"', 'href="/analyze"')
+        text = text.replace('="static/', '="/static/')
         for url, name in PAGES.items():
             text = re.sub(rf'href="{re.escape(name)}(#[^"]*)?"', lambda m: f'href="{url}{m.group(1) or ""}"', text)
         return re.sub(r"\s+", " ", text)
 
     def test_pages_match_the_app(self):
         client = site.app.test_client()
-        for given, analyzer in ((None, PLACEHOLDER), (LIVE, LIVE)):
-            export(self.out, given)
+        for analyzer in (None, LIVE):
+            export(self.out, analyzer)
             for url, name in PAGES.items():
-                self.assertEqual(self.back_to_app(self.read(name), analyzer),
-                                 re.sub(r"\s+", " ", client.get(url).text), name)
+                expected = client.get(url).text
+                if not analyzer:  # only the menu item and the home button may be missing
+                    expected, menus = re.subn(MENU, "", expected)
+                    expected, buttons = re.subn(BUTTON, "", expected)
+                    self.assertEqual((menus, buttons), (1, 1 if url == "/" else 0), name)
+                self.assertEqual(self.back_to_app(self.read(name), analyzer), re.sub(r"\s+", " ", expected), name)
         for name in FILES:
             self.assertEqual((self.out / "static" / name).read_bytes(), (ROOT / "static" / name).read_bytes())
 
@@ -59,12 +67,16 @@ class ExportTests(unittest.TestCase):
         self.assertRegex(home, r'Try the analyzer</a>\s*</p>\s*<p class="note wake-note">'
                                r'The analyzer may take about a minute to wake up\.</p>')
         self.assertEqual(home.count(f'href="{LIVE}"'), 2)  # the menu and the button
-        self.assertFalse((self.out / PLACEHOLDER).exists())
         self.assertNotIn("wake-note", site.app.test_client().get("/").text)
 
-    def test_placeholder_is_honest_and_bad_addresses_are_refused(self):
-        export(self.out)
-        self.assertIn("isn't online yet", self.read(PLACEHOLDER))
+    def test_analyzer_is_hidden_until_it_has_an_address(self):
+        for nothing in (None, ""):  # the workflow passes "" when no address is set
+            export(self.out, nothing)
+            for name in PAGES.values():
+                self.assertNotIn("analyzer", self.read(name).lower(), name)
+        self.assertIn("Try the analyzer", site.app.test_client().get("/").text)
+
+    def test_bad_addresses_are_refused(self):
         with self.assertRaises(ValueError):
             export(self.out, "http://analyzer.example.com")
 

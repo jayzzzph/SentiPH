@@ -14,7 +14,7 @@
     <p class="note">{{ charts.getting_in_gap(site) }} The gap is small and the themes were not checked by hand, so this doesn't show that one app is worse.</p>
     <p class="buttons">
       <a class="button primary" href="{{ url_for('findings') }}">See the findings</a>
-      <a class="button" href="{{ analyzer_url or url_for('analyze') }}">Try the analyzer</a>
+      {% if show_analyzer %}<a class="button" href="{{ analyzer_url or url_for('analyze') }}">Try the analyzer</a>{% endif %}
     </p>
     {% if analyzer_url %}<p class="note wake-note">The analyzer may take about a minute to wake up.</p>{% endif %}
   </div>

@@ -15,7 +15,7 @@
     <a href="{{ url_for('home') }}" class="logo">Senti<span>PH</span></a>
     <nav aria-label="Main">
       <ul>
-        {% for endpoint, name in [('home', 'Home'), ('findings', 'Findings'), ('method', 'Method'), ('model_page', 'Model'), ('analyze', 'Analyzer')] %}
+        {% for endpoint, name in [('home', 'Home'), ('findings', 'Findings'), ('method', 'Method'), ('model_page', 'Model'), ('analyze', 'Analyzer')] if endpoint != 'analyze' or show_analyzer %}
         <li><a href="{{ analyzer_url if endpoint == 'analyze' and analyzer_url else url_for(endpoint) }}"{% if request.endpoint == endpoint %} aria-current="page"{% endif %}>{{ name }}</a></li>
         {% endfor %}
       </ul>

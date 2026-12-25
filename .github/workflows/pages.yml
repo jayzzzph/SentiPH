@@ -1,0 +1,57 @@
+# Tests the project, builds the four reading pages and publishes them to GitHub Pages.
+# Each step runs only if the one before it worked, so a failed test publishes nothing.
+name: Test and publish
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:  # adds a "Run workflow" button on GitHub
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0  # the private-file check reads the whole history
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version-file: .python-version
+      - name: Install
+        run: python -m pip install -r requirements.txt
+      - name: Run the tests
+        run: python -m unittest discover tests
+      - name: Build the website
+        env:
+          ANALYZER_URL: ${{ vars.ANALYZER_URL }}  # empty until the Analyzer is online, which hides its links
+        run: python export_static.py --analyzer-url "$ANALYZER_URL"
+      - name: Check credits and private files
+        run: python check_publish.py --site static_site
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: static_site
+
+  publish:
+    needs: build
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/configure-pages@v6
+      - id: deployment
+        uses: actions/deploy-pages@v5

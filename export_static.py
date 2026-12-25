@@ -5,20 +5,18 @@
 
 The pages are the app's own pages. Only the links change, so they also work inside a
 subfolder, as on GitHub Pages. The Analyzer needs Python, so it stays on its own host.
+Without its address, the pages have no Analyzer links at all.
 """
 import argparse
 import re
 import shutil
 from pathlib import Path
 
-from flask import render_template
-
 from app import app
 
 ROOT = Path(__file__).parent
 OUT = ROOT / "static_site"
 PAGES = {"/": "index.html", "/findings": "findings.html", "/method": "method.html", "/model": "model.html"}
-PLACEHOLDER = "analyzer.html"
 FILES = ["css/style.css", "js/main.js"]
 
 
@@ -40,7 +38,7 @@ def export(out=OUT, analyzer_url=None):
     if analyzer_url and not analyzer_url.startswith("https://"):
         raise ValueError("The analyzer address must start with https://")
     out = Path(out)
-    app.jinja_env.globals["analyzer_url"] = analyzer_url or PLACEHOLDER
+    app.jinja_env.globals.update(analyzer_url=analyzer_url, show_analyzer=bool(analyzer_url))
     try:
         client = app.test_client()
         pages = {}
@@ -49,13 +47,9 @@ def export(out=OUT, analyzer_url=None):
             if response.status_code != 200:
                 raise RuntimeError(f"{url} did not load")
             pages[name] = relative_links(response.text)
-        if not analyzer_url:
-            with app.test_request_context("/analyze"):
-                pages[PLACEHOLDER] = relative_links(render_template("analyzer_placeholder.html"))
     finally:
-        app.jinja_env.globals["analyzer_url"] = None
+        app.jinja_env.globals.update(analyzer_url=None, show_analyzer=True)
     out.mkdir(parents=True, exist_ok=True)
-    (out / PLACEHOLDER).unlink(missing_ok=True)  # may be left from an earlier export
     for name, text in pages.items():
         (out / name).write_text(text, encoding="utf-8", newline="\n")
     for name in FILES:
@@ -67,5 +61,5 @@ def export(out=OUT, analyzer_url=None):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("--analyzer-url", help="the live Analyzer page; leave out for a placeholder")
+    parser.add_argument("--analyzer-url", help="the live Analyzer page; leave out to hide its links")
     print("Wrote to static_site/:", *export(analyzer_url=parser.parse_args().analyzer_url), sep="\n  ")

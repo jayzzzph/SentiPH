@@ -24,7 +24,9 @@ except Exception as e:
 
 # ── Template helpers ──────────────────────────────────────────────────────────
 app.jinja_env.globals['site'] = SITE
-app.jinja_env.globals['analyzer_url'] = None  # set only by export_static.py
+# Only export_static.py changes these two
+app.jinja_env.globals['analyzer_url'] = None
+app.jinja_env.globals['show_analyzer'] = True
 app.jinja_env.filters['count'] = lambda n: f'{n:,}'
 app.jinja_env.filters['pct'] = lambda share: f'{100 * share:.1f}%'      # 0.7959 -> 79.6%
 app.jinja_env.filters['score'] = lambda value: f'{value:.3f}'           # 0.5798 -> 0.580

@@ -15,3 +15,7 @@ __pycache__/
 *.pyc
 .env
 .claude/
+
+# Private backups
+*.bundle
+*backup*/

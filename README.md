@@ -81,6 +81,7 @@ python -m unittest discover tests
 | `app.py`, `site_data.py`, `templates/`, `static/` | The website. Every number is read from the JSON reports. |
 | `reports/`, `metrics.json` | Saved results |
 | `export_static.py` | Saves Home, Findings, Method and Model as plain web pages |
+| `check_publish.py`, `.github/workflows/pages.yml` | Test, check and publish those pages |
 | `ml/` | Text cleaning, models, theme rules and the privacy filter |
 | `prepare_data.py`, `select_model.py`, `evaluate.py`, `evaluate_newer.py` | Build and test the model |
 | `collect_reviews.py`, `compare_apps.py`, `analyze_themes.py` | Collect and analyze the reviews |
@@ -97,13 +98,17 @@ Collecting and analyzing reviews also needs `pip install -r requirements-collect
 
 `render.yaml` has the settings for a free Render web service. It starts the site with `waitress`, using about 160 MB of memory. Free Render services sleep after 15 minutes without visitors, and the next visit takes about a minute to load.
 
-To avoid that wait, the four reading pages can be hosted separately as plain files that never sleep:
+To avoid that wait, the four reading pages are published separately on GitHub Pages as plain files that never sleep. On every push to `main`, `.github/workflows/pages.yml` runs the tests, builds the pages with `export_static.py` and runs `check_publish.py`. If any step fails, nothing is published.
 
-```
-python export_static.py --analyzer-url https://your-analyzer-address/analyze
-```
+The pages have no Analyzer links until the Analyzer is online. To turn them on, add a repository variable named `ANALYZER_URL` on GitHub, such as `https://your-analyzer-address/analyze`, and run the workflow again.
 
-This writes them to `static_site/`. Without an address, the Analyzer links open a placeholder page.
+## Credits
+
+- **People:** [FILL IN: who worked on this project, and what each person did]
+- **Original app:** [FILL IN: who made the first version, and any code or tutorial it was based on]
+- **Reviews:** public Google Play reviews of GCash, Maya and Grab, collected with `google-play-scraper`
+- **Tools:** Flask, scikit-learn, pandas, NumPy, VADER, langdetect and Matplotlib
+- **AI help:** [FILL IN: how you used AI tools such as Claude, following your school's rules]
 
 ---
 
