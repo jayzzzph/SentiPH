@@ -1,0 +1,57 @@
+{
+  "window": [
+    "2026-10-25",
+    "2026-12-23"
+  ],
+  "timezone": "Philippine time",
+  "collected_on": "2026-12-25",
+  "feeds": [
+    {
+      "app": "GCash",
+      "feed": "English",
+      "pages": 53,
+      "oldest_seen": "2026-10-24",
+      "stopped_because": "reached start date"
+    },
+    {
+      "app": "GCash",
+      "feed": "Filipino",
+      "pages": 2,
+      "oldest_seen": "2026-09-12",
+      "stopped_because": "reached start date"
+    },
+    {
+      "app": "Maya",
+      "feed": "English",
+      "pages": 15,
+      "oldest_seen": "2026-10-23",
+      "stopped_because": "reached start date"
+    },
+    {
+      "app": "Maya",
+      "feed": "Filipino",
+      "pages": 1,
+      "oldest_seen": "2025-12-26",
+      "stopped_because": "reached start date"
+    },
+    {
+      "app": "Grab",
+      "feed": "English",
+      "pages": 18,
+      "oldest_seen": "2026-10-24",
+      "stopped_because": "reached start date"
+    },
+    {
+      "app": "Grab",
+      "feed": "Filipino",
+      "pages": 1,
+      "oldest_seen": "2014-11-20",
+      "stopped_because": "reached start date"
+    }
+  ],
+  "rows_in_window": 17003,
+  "duplicate_ids_removed": 0,
+  "without_text_removed": 0,
+  "final_reviews": 17003,
+  "same_text_kept": 3300
+}
