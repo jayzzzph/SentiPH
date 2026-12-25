@@ -8,7 +8,7 @@ RULES = [
     (r"https?://\S+|www\.\S+", "[link]"),
     (r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+", "[email]"),
     (r"(?<!\w)@\w{3,}", "[username]"),
-    (r"\bref(?:erence)?(?: ?(?:no|number|id))?\.?\s*[:#]\s*[\w: -]*\d[\w:-]*", "REF: [number]"),
+    (r"\b(?i:ref(?:erence)?(?: ?(?:no|number|id))?)\.?\s*[:#]\s*[\w: -]*\d[\w:-]*", "REF: [number]"),
     # Phone, account, ticket and reference numbers: 7+ digits, spaces or dashes allowed.
     (r"\+?\d(?:[ -]?\d){6,}(?!\d)", "[number]"),
     (r"(?<![\w#])#?\d{5,}(?![\w%])", "[number]"),
