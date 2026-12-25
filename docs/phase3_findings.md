@@ -64,7 +64,7 @@ Counted separately:
 ## Findings
 
 1. **GCash gets a larger share of low ratings than Maya, but the gap was smaller in December.** 48.7% of GCash reviews are 1-2 stars against 32.0% for Maya, a gap of 16.7 points (12.8-20.5). Using December only, it is 8.2 points (3.7-13.0).
-2. **For both wallets, many complaints are about getting in.** Login, verification, one-time codes or blocked accounts appear in 38.9% (37.3-40.7) of GCash's low-star reviews and 43.9% (39.4-48.9) of Maya's.
+2. **For both wallets, many complaints are about getting in.** Login, verification, one-time codes or blocked accounts appear in 38.9% (37.3-40.7) of GCash's low-star reviews and 43.9% (39.4-48.9) of Maya's. Tested directly, Maya's share is 5.0 points higher (0.6-9.8), but December alone shows no clear difference (4.6, -2.3 to 12.1). The gap is small and the themes are unchecked, so this does not show that one app is worse.
 3. **Complaints about blocked Maya accounts rose.** They went from 17 of 448 low-star reviews (3.8%) before the missing dates to 58 of 472 (12.3%) after, up 8.5 points (2.8-14.7). GCash showed no clear change (+0.7, -0.2 to 1.5). The data does not show why. This was noticed while exploring, so it needs checking on new data.
 
 ## Recommendations

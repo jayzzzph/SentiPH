@@ -62,6 +62,13 @@
 </figure>
 {% endmacro %}
 
+{# The gap is tested directly. Never judge it from whether the two separate ranges overlap. #}
+{% macro getting_in_gap(site) %}
+{%- set gap = site.getting_in_gap.full_period %}{% set dec = site.getting_in_gap.december_only -%}
+{% if gap.range_excludes_zero %}{{ 'Maya' if gap.points > 0 else 'GCash' }}'s share is {{ gap.points|abs }} points higher (95% range {{ gap|rng }}){% else %}There is no clear difference between the apps (95% range {{ gap|rng }} points){% endif %}
+{%- if not dec.range_excludes_zero %}, {{ 'but' if gap.range_excludes_zero else 'and' }} December alone shows no clear difference{% endif %}.
+{%- endmacro %}
+
 {% macro low_stars(site) %}
 <div class="two">
   {% for title, block in [('Full period', site.full), ('December only', site.december)] %}

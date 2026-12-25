@@ -531,5 +531,26 @@
       "FEES_PRICES",
       "PROMO_REWARDS"
     ]
+  },
+  "getting_in_maya_minus_gcash": {
+    "method": "Direct 95% range for the difference, from resampling the same days for both apps.",
+    "full_period": {
+      "points": 5.0,
+      "low": 0.6,
+      "high": 9.8,
+      "range_excludes_zero": true
+    },
+    "december_only": {
+      "points": 4.6,
+      "low": -2.3,
+      "high": 12.1,
+      "range_excludes_zero": false
+    },
+    "check_separate_days": {
+      "points": 5.0,
+      "low": 0.3,
+      "high": 10.0,
+      "range_excludes_zero": true
+    }
   }
 }

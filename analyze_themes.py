@@ -52,9 +52,35 @@ def tagged(df):
     return low
 
 
+GETTING_IN = {"LOGIN", "VERIFY", "OTP_CODE", "RESTRICTED"}
+
+
 def getting_in(low, app):
     """Share naming any problem with getting into the account."""
-    return share_ci(low[low["app"] == app], {"LOGIN", "VERIFY", "OTP_CODE", "RESTRICTED"})
+    return share_ci(low[low["app"] == app], GETTING_IN)
+
+
+def getting_in_difference(low, seed=0, same_days=True):
+    """Maya minus GCash, in points, tested directly.
+
+    Two separate ranges can overlap even when the difference is real, so they can't
+    answer this. As in compare_apps.difference, each resample uses the same days for
+    both apps, so calendar effects they share cancel out.
+    """
+    days = np.sort(low[low["app"].isin(["GCash", "Maya"])]["day"].unique())
+    shares, draws = {}, {}
+    for i, app in enumerate(["GCash", "Maya"]):
+        g = low[low["app"] == app]
+        has = g["themes"].map(lambda t: bool(GETTING_IN & set(t)))
+        hits = has.groupby(g["day"]).sum().reindex(days, fill_value=0).to_numpy()
+        total = g.groupby("day").size().reindex(days, fill_value=0).to_numpy()
+        rng = np.random.default_rng(seed if same_days else seed + 100 * i)
+        pick = rng.integers(0, len(days), (N_BOOT, len(days)))
+        shares[app], draws[app] = has.mean(), hits[pick].sum(1) / total[pick].sum(1)
+    lo, hi = np.percentile(draws["Maya"] - draws["GCash"], [2.5, 97.5])
+    return {"points": round(100 * float(shares["Maya"] - shares["GCash"]), 1),
+            "low": round(100 * float(lo), 1), "high": round(100 * float(hi), 1),
+            "range_excludes_zero": bool(lo > 0 or hi < 0)}
 
 
 def share_ci(g, codes, seed=0, draws_only=False):
@@ -111,6 +137,11 @@ def main():
         if Path("reports/theme_examples.json").exists() else {}
     out = {"method": METHOD, "examples_note": "Examples are reworded and shortened, so the writers can't be found.",
            "dates": "Oct 25 - Nov 21 and Dec 1 - 23, 2026", "apps": {}, "december_only_top5": {}}
+    out["getting_in_maya_minus_gcash"] = {
+        "method": "Direct 95% range for the difference, from resampling the same days for both apps.",
+        "full_period": getting_in_difference(a), "december_only": getting_in_difference(b),
+        "check_separate_days": getting_in_difference(a, same_days=False)}
+    print("Maya minus GCash, getting in:", json.dumps(out["getting_in_maya_minus_gcash"], indent=1))
     for app in APPS:
         t = table(a, app)
         ranked = [r for r in t["themes"] if r["theme"] != "SCAM_ONLY"]

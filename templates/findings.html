@@ -9,7 +9,8 @@
 
 <section class="wrap band">
   <h2>Getting in is a common problem for both wallets</h2>
-  <p>Login, ID checks, one-time codes or blocked accounts come up in {{ site.getting_in.GCash.pct }}% of GCash's low-star reviews and {{ site.getting_in.Maya.pct }}% of Maya's.{% if site.getting_in_overlap %} The 95% ranges overlap, so this doesn't show that one app is worse.{% endif %}</p>
+  <p>Login, ID checks, one-time codes or blocked accounts come up in {{ site.getting_in.GCash.pct }}% of GCash's low-star reviews and {{ site.getting_in.Maya.pct }}% of Maya's.</p>
+  <p>{{ charts.getting_in_gap(site) }} That doesn't show that one app is worse: the gap is small, the themes were not checked by hand, and these are shares of low-star reviews only. Out of <em>all</em> written reviews, the share is {{ site.getting_in_of_all.GCash }}% for GCash and {{ site.getting_in_of_all.Maya }}% for Maya, because GCash has more low-star reviews.</p>
   {{ charts.wallet_themes(site) }}
 </section>
 

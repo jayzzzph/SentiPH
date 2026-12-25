@@ -23,10 +23,6 @@ def day(iso):
     return f"{d:%b} {d.day}"
 
 
-def overlap(a, b):
-    return a["low"] <= b["high"] and b["low"] <= a["high"]
-
-
 def about_in_ten(shares):
     """'about 4 in 10', but only if every app rounds to the same number."""
     tenths = {round(s["pct"] / 10) for s in shares}
@@ -91,6 +87,7 @@ def build():
     top = {c for a in WALLETS for c in apps[a]["top5"]}
     gap = next(w for w in weeks if w["missing"])
     getting_in = {a: apps[a]["getting_in"] for a in WALLETS}
+    used = {a: comparison["option_a"]["all"]["apps"][a]["reviews"] for a in apps}
     cv = metrics["three_class"]["cross_validation"]
     winner = metrics["three_class"]["winner_chosen_by_cv"]
 
@@ -104,14 +101,15 @@ def build():
     return {
         "wallets": WALLETS, "grab_name": GRAB, "rules_note": RULES_NOTE, "dates": themes["dates"],
         "getting_in": getting_in,
-        "getting_in_overlap": overlap(*getting_in.values()),
+        "getting_in_gap": themes["getting_in_maya_minus_gcash"],
+        "getting_in_of_all": {a: round(100 * getting_in[a]["reviews"] / used[a], 1) for a in WALLETS},
         "getting_in_phrase": about_in_ten(getting_in.values()),
         "rows_getting_in": theme_rows(themes, GETTING_IN),
         "rows_other": theme_rows(themes, top - set(GETTING_IN)),
         "apps": {a: {**apps[a], "by_code": {t["theme"]: t for t in apps[a]["themes"]}} for a in apps},
         "full": low_stars("option_a"), "december": low_stars("option_b"),
         "grab_low": comparison["option_a"]["all"]["apps"][GRAB]["low_1_2_stars"],
-        "used_reviews": {a: comparison["option_a"]["all"]["apps"][a]["reviews"] for a in apps},
+        "used_reviews": used,
         "weeks": weeks, "gap_dates": f"{day(gap['start'])} to {day(gap['end'])}",
         "last_week": f"{day(weeks[-1]['start'])} to {day(weeks[-1]['end'])}",
         "trend": {"wide": trend_chart(weeks, WALLETS, 860, 360), "narrow": trend_chart(weeks, WALLETS, 360, 300)},

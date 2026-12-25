@@ -11,6 +11,7 @@ app = Flask(__name__)
 MODEL_PATH = Path(__file__).parent / 'model' / 'sentiment_model.joblib'
 MAX_CHARS = 1000
 SURE_ENOUGH = 70  # below this tested hit rate (%), the page says "Not sure"
+FAILED = 'Something went wrong while analyzing that. Please try different text.'
 NO_MODEL = 'The model file is missing, so reviews cannot be analyzed right now.'
 SITE = site_data.build()
 
@@ -37,6 +38,16 @@ def check_review(review):
     if len(review) > MAX_CHARS:
         return f'Please keep the review under {MAX_CHARS} characters.'
     return None
+
+
+def safe_predict(review):
+    """Returns None on failure. Logs only the error type, because an error message or
+    traceback could repeat what the person typed."""
+    try:
+        return predict(review)
+    except Exception as e:
+        app.logger.error('Analyzer failed: %s', type(e).__name__)
+        return None
 
 
 def predict(review):
@@ -98,7 +109,9 @@ def analyze():
         if error:
             status = 400
         else:
-            result = predict(review)
+            result = safe_predict(review)
+            if result is None:
+                error, status = FAILED, 500
     return render_template('analyze.html', result=result, error=error, review=review,
                            max_chars=MAX_CHARS), status
 
@@ -114,7 +127,10 @@ def api_analyze():
         return jsonify({'error': error}), 400
     if model is None:
         return jsonify({'error': NO_MODEL}), 503
-    return jsonify({**predict(review.strip()), 'app_name': data.get('app_name', 'Other')})
+    result = safe_predict(review.strip())
+    if result is None:
+        return jsonify({'error': FAILED}), 500
+    return jsonify({**result, 'app_name': data.get('app_name', 'Other')})
 
 
 @app.after_request

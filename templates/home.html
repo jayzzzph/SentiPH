@@ -11,9 +11,7 @@
       <div><dt><i class="swatch {{ charts.slug(app) }}"></i>{{ app }}</dt><dd>{{ v.pct }}%</dd></div>
       {% endfor %}
     </dl>
-    {% if site.getting_in_overlap %}
-    <p class="note">The 95% ranges overlap (GCash {{ site.getting_in.GCash|rng }}, Maya {{ site.getting_in.Maya|rng }}), so this doesn't show that one app is worse.</p>
-    {% endif %}
+    <p class="note">{{ charts.getting_in_gap(site) }} The gap is small and the themes were not checked by hand, so this doesn't show that one app is worse.</p>
     <p class="buttons">
       <a class="button primary" href="{{ url_for('findings') }}">See the findings</a>
       <a class="button" href="{{ url_for('analyze') }}">Try the analyzer</a>

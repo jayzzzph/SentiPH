@@ -73,6 +73,24 @@ class AppTests(unittest.TestCase):
         self.assertEqual(before, after)
         self.assertNotIn(marker, self.client.get("/analyze").text)
 
+    def test_review_text_stays_out_of_urls_and_logs(self):
+        page = self.client.get("/analyze?review=zzsecret").text
+        self.assertIn('<form method="POST" action="/analyze"', page)
+        self.assertNotIn("zzsecret", page)  # a review in the URL is ignored
+        real = site.model
+        class Broken:
+            def predict_proba(self, texts): raise ValueError(texts[0])  # worst case: the error repeats the text
+        try:
+            site.model = Broken()
+            with self.assertLogs(site.app.logger, "ERROR") as logs:
+                form = self.client.post("/analyze", data={"review": "zzsecret words"})
+                api = self.client.post("/api/analyze", json={"review": "zzsecret words"})
+        finally:
+            site.model = real
+        self.assertEqual((form.status_code, api.status_code), (500, 500))
+        self.assertIsNone(form.location)
+        self.assertNotIn("zzsecret", " ".join(logs.output) + api.text)
+
     def test_unsure_guesses_say_so(self):
         real = site.model
         class Fake:
@@ -130,13 +148,44 @@ class ContentTests(unittest.TestCase):
 
     def test_written_claims_still_match_the_data(self):
         s = site.SITE
-        self.assertTrue(s["getting_in_overlap"])
+        gap = s["getting_in_gap"]
+        self.assertTrue(gap["full_period"]["low"] > 0 and gap["full_period"]["range_excludes_zero"])
+        self.assertTrue(gap["december_only"]["low"] < 0 < gap["december_only"]["high"])
         self.assertGreater(s["full"]["gap"]["points"], s["december"]["gap"]["points"])
         g = s["apps"]["GCash"]["restricted_change"]["change_points"]
         self.assertTrue(g["low"] < 0 < g["high"])
         self.assertEqual(s["tied"], ["Naive Bayes", "Logistic Regression"])
         low, high = s["test"]["models"][s["winner"]]["macro_f1_ci95"]
         self.assertTrue(low < s["hybrid"]["macro_f1"] < high)
+
+    def test_gap_is_tested_directly_not_by_overlap(self):
+        for name, text in {**self.pages, **self.templates}.items():
+            self.assertNotIn("ranges overlap,", text, name)
+            self.assertNotIn("ranges overlap (", text, name)
+        for url in ("/", "/findings"):
+            self.assertIn("Maya's share is 5.0 points higher (95% range 0.6 to 9.8), "
+                          "but December alone shows no clear difference.", self.pages[url])
+
+    def test_readme_matches_the_data(self):
+        readme, s = (ROOT / "README.md").read_text(encoding="utf-8"), site.SITE
+        g, d = s["getting_in"], s["getting_in_gap"]["full_period"]
+        m, a, h, b = s["apps"]["Maya"]["restricted_change"], s["audit"], s["hybrid"], s["baseline"]
+        neutral = h["per_class"]["neutral"]["support"]
+        for text in (
+            f"{g['GCash']['pct']}% for GCash and {g['Maya']['pct']}% for Maya",
+            f"{d['points']} points higher (95% range {d['low']} to {d['high']})",
+            f"{s['full']['apps']['GCash']['pct']}% of GCash reviews give 1 or 2 stars, against {s['full']['apps']['Maya']['pct']}%",
+            f"{s['december']['apps']['GCash']['pct']}% against {s['december']['apps']['Maya']['pct']}%",
+            f"from {m['before']['pct']}% to {m['after']['pct']}%", f"{s['collection']['final_reviews']:,} Google Play",
+            f"{a['labels_changed']} of {a['reviews']:,} labels", f"On {s['n_newer']:,} newer reviews",
+            f"**{100 * h['accuracy']:.1f}%** | **{h['macro_f1']:.3f}**",
+            f"{100 * b['accuracy']:.1f}% | {b['macro_f1']:.3f}",
+            f"{h['confusion_matrix']['rows_actual_cols_predicted'][1][1]} of {neutral} neutral",
+            f"less than {site.SURE_ENOUGH}% of the time",
+        ):
+            self.assertIn(text, readme)
+        if not (ROOT / "reports" / "theme_check.json").exists():
+            self.assertIn("grouped by keyword rules and not checked by hand", readme)
 
     def test_missing_weeks_break_the_line(self):
         for line in site.SITE["trend"]["wide"]["lines"]:

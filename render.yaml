@@ -1,0 +1,10 @@
+# Settings for Render (render.com). Nothing is deployed until you connect the repository there.
+services:
+  - type: web
+    name: sentiph
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: waitress-serve --host=0.0.0.0 --port=$PORT app:app
+    healthCheckPath: /
+    autoDeployTrigger: 'off'

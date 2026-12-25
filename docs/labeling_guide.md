@@ -1,8 +1,8 @@
 # Labeling guide: complaint themes
 
-> **Status: not used.** The hand labeling was skipped, so the themes were grouped by keyword rules and not checked by hand. This guide is kept for the theme definitions.
+> **Status: not used.** The hand labeling was not done, so the themes are grouped by keyword rules and not checked by hand.
 
-You have 100 reviews with 1 or 2 stars. Read each one and write its theme codes in the **themes** column.
+You have 200 reviews with 1 or 2 stars: 100 from GCash and 100 from Maya. Read each one and write its theme codes in the **themes** column.
 
 ## How to fill it in
 - Write the codes exactly as shown below. Capital or small letters both work.
