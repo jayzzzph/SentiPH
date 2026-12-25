@@ -6,6 +6,13 @@ A data analysis of Google Play reviews for two Philippine e-wallets, with a smal
 
 ![SentiPH home page: the main finding beside a chart of GCash and Maya complaints](docs/home.png)
 
+<p>
+  <img src="docs/phone-home.png" width="300" alt="Home page on a phone: the main finding, both buttons and the start of the complaints chart">
+  <img src="docs/phone-analyzer.png" width="300" alt="Analyzer on a phone: the model answers Not sure for a mixed review and shows its three scores">
+</p>
+
+*The home page on a laptop and a phone, and the Analyzer saying "Not sure" about a mixed review.*
+
 ## Main findings
 
 1. **About 4 in 10 low-star reviews mention trouble getting in:** logging in, ID checks, one-time codes or blocked accounts. It is 38.9% for GCash and 43.9% for Maya. Tested directly, Maya's share is 5.0 points higher (95% range 0.6 to 9.8), but December alone shows no clear difference. The gap is small and the themes were not checked by hand, so this doesn't show that one app is worse.
