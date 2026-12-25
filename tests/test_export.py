@@ -52,7 +52,7 @@ class ExportTests(unittest.TestCase):
             text = page.read_text(encoding="utf-8")
             self.assertNotIn("<form", text)
             for link in re.findall(r'(?:href|src)="([^"]*)"', text):
-                if link == "data:,":
+                if link == site.app.jinja_env.globals["repo_url"]:
                     continue
                 self.assertFalse(link.startswith(("/", "http")), link)
                 path, _, anchor = link.partition("#")

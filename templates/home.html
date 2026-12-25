@@ -5,7 +5,8 @@
 <section class="wrap lead">
   <div class="lead-text">
     <h1>What are GCash and Maya users complaining about?</h1>
-    <p class="finding"><strong>{{ site.getting_in_phrase|capitalize }} low-star reviews mention trouble getting in:</strong> logging in, ID checks, one-time codes or blocked accounts.</p>
+    <p class="byline">By JC Legaspi</p>
+    <p class="finding"><strong>{{ site.getting_in_phrase|capitalize }} of the 1-2 star reviews mention trouble getting in:</strong> logging in, ID checks, one-time codes or blocked accounts.</p>
     <dl class="big-numbers">
       {% for app, v in site.getting_in.items() %}
       <div><dt><i class="swatch {{ charts.slug(app) }}"></i>{{ app }}</dt><dd>{{ v.pct }}%</dd></div>
@@ -34,5 +35,6 @@
     <div class="rec"><h3>Maya</h3><p>Tell blocked users the reason, the next step and the expected wait, and give them a direct way to reach a person.</p></div>
   </div>
   <p class="note">Based on {{ site.used_reviews.GCash|count }} GCash and {{ site.used_reviews.Maya|count }} Maya reviews. These are people who chose to write a review, not all users. <a href="{{ url_for('method') }}#limits">Read the limitations</a></p>
+  <p>I found and fixed a labeling mistake in the original project. <a href="{{ url_for('method') }}#labeling-mistake">See how.</a></p>
 </section>
 {% endblock %}

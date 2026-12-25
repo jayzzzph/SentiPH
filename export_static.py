@@ -17,7 +17,7 @@ from app import app
 ROOT = Path(__file__).parent
 OUT = ROOT / "static_site"
 PAGES = {"/": "index.html", "/findings": "findings.html", "/method": "method.html", "/model": "model.html"}
-FILES = ["css/style.css", "js/main.js"]
+FILES = ["css/style.css", "js/main.js", "img/favicon.svg", "img/preview.png"]
 
 
 def relative_links(page):

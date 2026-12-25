@@ -143,8 +143,33 @@ class ContentTests(unittest.TestCase):
         for url, page in self.pages.items():
             self.assertIn("Student project, not affiliated with GCash, Maya or Grab.", page, url)
             self.assertGreater(page.index("CS191-2P"), page.index("<footer"), url)
+            self.assertIn('Made by JC Legaspi. <a href="https://github.com/jayzzzph/sentiph">View the code on GitHub</a>',
+                          page[page.index("<footer"):], url)
+            self.assertIn("SentiPH began as a final project for CS191-2P and CS193-3P.", page, url)
         self.assertIn("paraphrased", self.pages["/findings"])
         self.assertIn("Exploratory", self.pages["/findings"])
+
+    def test_home_names_the_author_and_explains_low_star(self):
+        home = self.pages["/"]
+        self.assertIn("By JC Legaspi</p>", home)
+        self.assertIn("4 in 10 of the 1-2 star reviews", home)
+        self.assertIn('labeling mistake in the original project. <a href="/method#labeling-mistake">See how.</a>', home)
+        self.assertIn('id="labeling-mistake"', self.pages["/method"])
+
+    def test_every_bar_is_named(self):
+        for url in ("/", "/findings"):
+            self.assertEqual(self.pages[url].count('class="bar '), self.pages[url].count('class="bar-app"'), url)
+        self.assertIn('class="bar-app">GCash', self.pages["/"])
+
+    def test_link_preview_and_icon(self):
+        for url, page in self.pages.items():
+            title = re.search("<title>(.*?)</title>", page).group(1)
+            self.assertIn(f'property="og:title" content="{title}"', page)
+            self.assertRegex(page, 'property="og:description" content="[^"]{40,}"')
+            self.assertIn('property="og:image" content="https://jayzzzph.github.io/sentiph/static/img/preview.png"', page)
+            self.assertIn('href="/static/img/favicon.svg"', page)
+        png = (ROOT / "static/img/preview.png").read_bytes()
+        self.assertEqual((int.from_bytes(png[16:20]), int.from_bytes(png[20:24])), (1200, 630))
 
     def test_written_claims_still_match_the_data(self):
         s = site.SITE

@@ -24,7 +24,7 @@
     <li>For the findings, I removed only true duplicates (same review ID). Two people writing "can't log in" are two complaints.</li>
   </ul>
 
-  <h2>The labeling mistake I found and fixed</h2>
+  <h2 id="labeling-mistake">The labeling mistake I found and fixed</h2>
   <p>The first version of this project had a step meant to clean up labels. It changed {{ a.labels_changed }} of {{ a.reviews|count }} labels to agree with VADER, a word-scoring tool. VADER was one of the models being tested, so it was partly graded on its own answers. {{ a.changed_in_original_test }} of those changes were in the test set.</p>
   <p>I threw those labels out. Labels now come only from the star rating: 1-2 stars is negative, 3 is neutral, and 4-5 is positive. Then I rebuilt the training and test sets and retrained every model.</p>
 

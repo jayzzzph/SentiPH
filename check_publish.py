@@ -15,7 +15,7 @@ from export_static import FILES, PAGES
 
 ROOT = Path(__file__).parent
 FOLDERS = {".github", "docs", "ml", "model", "reports", "static", "templates", "tests"}
-TYPES = {".py", ".html", ".css", ".js", ".json", ".png", ".md", ".yml", ".yaml"}
+TYPES = {".py", ".html", ".css", ".js", ".json", ".png", ".svg", ".md", ".yml", ".yaml"}
 EXACT = {".gitignore", ".python-version", "requirements.txt", "requirements-collect.txt",
          "model/sentiment_model.joblib"}
 SITE_FILES = {".nojekyll", *PAGES.values(), *(f"static/{name}" for name in FILES)}

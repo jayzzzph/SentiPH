@@ -41,7 +41,8 @@ main:focus, #result:focus { outline: none; }
 
 /* Sections */
 .lead { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 56px; padding-block: 40px 24px; }
-.lead h1 { margin-bottom: 1.25rem; }
+.lead h1 { margin-bottom: .6rem; }
+.byline { margin-bottom: 1.25rem; color: var(--muted); }
 .finding { font-size: 1.2rem; line-height: 1.5; }
 .big-numbers { display: flex; gap: 40px; margin: 0 0 1rem; }
 .big-numbers dt { font-weight: 600; }
@@ -78,6 +79,9 @@ main:focus, #result:focus { outline: none; }
 .bar-line + .bar-line { margin-top: 2px; }
 .bar-line.named { display: grid; grid-template-columns: 4rem minmax(0, 1fr); align-items: center; padding-block: 5px; }
 .bar-line.named .track { height: 28px; }
+.bar-row .bar-line.named { grid-template-columns: 3.3rem minmax(0, 1fr); padding-block: 0; }
+.bar-row .bar-line.named .track { height: 18px; }
+.bar-row .bar-app { font-size: .88rem; line-height: 1; }
 .track { position: relative; height: 18px; margin-right: 3.6rem; }
 .bar { position: absolute; inset: 0 auto 0 0; border-radius: 0 4px 4px 0; }
 .gcash { background: var(--gcash); }

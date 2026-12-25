@@ -25,7 +25,7 @@
   {% for r in rows %}
   <div class="bar-row">
     <span class="bar-name">{{ r.name }}</span>
-    <div>{% for app, v in r['values'].items() %}{{ bar(app, v, top) }}{% endfor %}</div>
+    <div>{% for app, v in r['values'].items() %}{{ bar(app, v, top, True) }}{% endfor %}</div>
   </div>
   {% endfor %}
 </div>

@@ -84,6 +84,7 @@ python -m unittest discover tests
 | `check_publish.py`, `.github/workflows/pages.yml` | Test, check and publish those pages |
 | `ml/` | Text cleaning, models, theme rules and the privacy filter |
 | `prepare_data.py`, `select_model.py`, `evaluate.py`, `evaluate_newer.py` | Build and test the model |
+| `make_preview.py` | Draws the image shown when the site is shared |
 | `collect_reviews.py`, `compare_apps.py`, `analyze_themes.py` | Collect and analyze the reviews |
 
 Collecting and analyzing reviews also needs `pip install -r requirements-collect.txt`. A new collection will return different reviews, so the results won't match exactly.
@@ -112,4 +113,4 @@ The pages have no Analyzer links until the Analyzer is online. To turn them on, 
 
 ---
 
-**Student project, not affiliated with GCash, Maya or Grab.** Final project for CS191-2P and CS193-3P.
+**Student project, not affiliated with GCash, Maya or Grab.** It began as a final project for CS191-2P and CS193-3P.
