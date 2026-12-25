@@ -80,6 +80,7 @@ python -m unittest discover tests
 |---|---|
 | `app.py`, `site_data.py`, `templates/`, `static/` | The website. Every number is read from the JSON reports. |
 | `reports/`, `metrics.json` | Saved results |
+| `export_static.py` | Saves Home, Findings, Method and Model as plain web pages |
 | `ml/` | Text cleaning, models, theme rules and the privacy filter |
 | `prepare_data.py`, `select_model.py`, `evaluate.py`, `evaluate_newer.py` | Build and test the model |
 | `collect_reviews.py`, `compare_apps.py`, `analyze_themes.py` | Collect and analyze the reviews |
@@ -95,6 +96,14 @@ Collecting and analyzing reviews also needs `pip install -r requirements-collect
 ## Deploying
 
 `render.yaml` has the settings for a free Render web service. It starts the site with `waitress`, using about 160 MB of memory. Free Render services sleep after 15 minutes without visitors, and the next visit takes about a minute to load.
+
+To avoid that wait, the four reading pages can be hosted separately as plain files that never sleep:
+
+```
+python export_static.py --analyzer-url https://your-analyzer-address/analyze
+```
+
+This writes them to `static_site/`. Without an address, the Analyzer links open a placeholder page.
 
 ---
 

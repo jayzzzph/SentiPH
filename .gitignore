@@ -1,5 +1,6 @@
 # Private or raw data: never commit
 data/
+static_site/
 *.csv
 *.xlsx
 *.zip
