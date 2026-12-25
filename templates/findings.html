@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% import "_charts.html" as charts %}
+{% block title %}Findings | SentiPH{% endblock %}
+{% block content %}
+<header class="wrap page-head">
+  <h1>Findings</h1>
+  <p class="intro">What people complain about in 1-2 star Google Play reviews, {{ site.dates }}.</p>
+</header>
+
+<section class="wrap band">
+  <h2>Getting in is a common problem for both wallets</h2>
+  <p>Login, ID checks, one-time codes or blocked accounts come up in {{ site.getting_in.GCash.pct }}% of GCash's low-star reviews and {{ site.getting_in.Maya.pct }}% of Maya's.{% if site.getting_in_overlap %} The 95% ranges overlap, so this doesn't show that one app is worse.{% endif %}</p>
+  {{ charts.wallet_themes(site) }}
+</section>
+
+<section class="wrap band">
+  <h2>Top complaints, with examples</h2>
+  <p class="flag">{{ site.rules_note }} Treat the counts as estimates. Examples are paraphrased so the writers can't be found.</p>
+  {% for app in site.wallets %}{{ charts.theme_table(app, site.apps[app]) }}{% endfor %}
+  <h3>Money and scam mentions</h3>
+  <p>Reviews that only say "scam" or "thief" are counted apart from reviews that describe missing money.</p>
+  <div class="table-scroll" tabindex="0" role="region" aria-label="Money and scam mentions">
+  <table>
+    <thead><tr><th scope="col">Mention</th>{% for app in site.wallets %}<th scope="col">{{ app }} reviews</th><th scope="col">{{ app }} share (95% range)</th>{% endfor %}</tr></thead>
+    <tbody>
+    {% for code in ['MISSING_MONEY', 'SCAM_ONLY'] %}
+      <tr><th scope="row">{{ site.apps.GCash.by_code[code].name }}</th>{% for app in site.wallets %}{% set t = site.apps[app].by_code[code] %}<td>{{ t.reviews|count }}</td><td>{{ t.pct }}% ({{ t|rng }})</td>{% endfor %}</tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section class="wrap band">
+  <h2>GCash gets a larger share of low ratings, but the gap was smaller in December</h2>
+  {{ charts.low_stars(site) }}
+  {{ charts.trend(site, site.trend, site.wallets, 'GCash and Maya, week by week') }}
+</section>
+
+{% set m = site.apps.Maya.restricted_change %}{% set g = site.apps.GCash.restricted_change %}
+<section class="wrap band">
+  <h2>Exploratory: more Maya reviews mention blocked accounts</h2>
+  <p>Before the missing dates, {{ m.before.pct }}% of Maya's low-star reviews mentioned a blocked or restricted account ({{ m.before.reviews }} reviews). After, it was {{ m.after.pct }}% ({{ m.after.reviews }} reviews). That is a rise of {{ m.change_points.points }} points (95% range {{ m.change_points|rng }}).</p>
+  <p>GCash changed by {{ g.change_points.points }} points (95% range {{ g.change_points|rng }}), so there was no clear change.</p>
+  <p class="flag">I noticed this while exploring the data, not by testing a question set in advance. The data doesn't show why it happened, and it needs checking on new reviews.</p>
+</section>
+
+{% set grab = site.apps[site.grab_name] %}
+<section class="wrap band" id="grab">
+  <h2>Grab, shown separately (all countries)</h2>
+  <p>Google Play doesn't show where a reviewer is, so these Grab reviews come from every country it serves. They can't be compared fairly with the two Philippine wallets. {{ site.grab_low.pct }}% gave 1 or 2 stars (95% range {{ site.grab_low|rng }}).</p>
+  <p class="flag">{{ site.rules_note }} The rules work best in English and Tagalog, so complaints in other languages are more likely to be missed.</p>
+  {{ charts.theme_table(site.grab_name, grab) }}
+  <p>Counted separately: {{ grab.by_code.MISSING_MONEY.reviews }} reviews ({{ grab.by_code.MISSING_MONEY.pct }}%) describe missing money, and {{ grab.by_code.SCAM_ONLY.reviews }} ({{ grab.by_code.SCAM_ONLY.pct }}%) only say "scam" or similar.</p>
+  {{ charts.trend(site, site.grab_trend, [site.grab_name], 'Grab (all countries), week by week') }}
+  <div class="rec"><h3>What I would do first</h3><p>Give people with a late or cancelled order or ride a quick route to a refund and a person who can help.</p></div>
+</section>
+{% endblock %}

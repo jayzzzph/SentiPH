@@ -1,15 +1,18 @@
 from pathlib import Path
 
 import joblib
-from flask import Flask, jsonify, render_template, request
+from flask import Flask, jsonify, redirect, render_template, request, url_for
 
+import site_data
 from ml.models import vader_scores
 
 app = Flask(__name__)
 
 MODEL_PATH = Path(__file__).parent / 'model' / 'sentiment_model.joblib'
 MAX_CHARS = 1000
+SURE_ENOUGH = 70  # below this tested hit rate (%), the page says "Not sure"
 NO_MODEL = 'The model file is missing, so reviews cannot be analyzed right now.'
+SITE = site_data.build()
 
 try:
     model = joblib.load(MODEL_PATH)
@@ -18,7 +21,15 @@ except Exception as e:
     model = None
 
 
-# ── Helpers ───────────────────────────────────────────────────────────────────
+# ── Template helpers ──────────────────────────────────────────────────────────
+app.jinja_env.globals['site'] = SITE
+app.jinja_env.filters['count'] = lambda n: f'{n:,}'
+app.jinja_env.filters['pct'] = lambda share: f'{100 * share:.1f}%'      # 0.7959 -> 79.6%
+app.jinja_env.filters['score'] = lambda value: f'{value:.3f}'           # 0.5798 -> 0.580
+app.jinja_env.filters['rng'] = lambda s: f"{s['low']} to {s['high']}"   # 95% range
+
+
+# ── Analyzer ──────────────────────────────────────────────────────────────────
 def check_review(review):
     """Returns an error message for the user, or None if the review is usable."""
     if not isinstance(review, str) or not review.strip():
@@ -33,52 +44,52 @@ def predict(review):
     scores = [float(p) for p in model.predict_proba([review])[0]]
     probabilities = dict(zip([str(c) for c in model.classes_], scores))
     label = max(probabilities, key=probabilities.get)
+    tested = site_data.hit_rate(SITE, label, probabilities[label])
     return {
         'label': label,
         'confidence': round(probabilities[label], 4),
         'probabilities': {k: round(v, 4) for k, v in probabilities.items()},
         'vader': vader_scores(review),
-        'recommendation': get_recommendation(label),
+        'sure_enough': tested['right_pct'] >= SURE_ENOUGH,
+        'tested_right_pct': tested['right_pct'],
+        'tested_on': tested['reviews'],
     }
 
-
-def get_recommendation(label):
-    recs = {
-        'positive': {
-            'decision':       'Satisfied user — app is performing well.',
-            'recommendation': 'Highlight this feedback in the app store response. Consider featuring these users in testimonials or referral programs.',
-            'icon': '✅'
-        },
-        'neutral': {
-            'decision':       'Mixed or indifferent experience.',
-            'recommendation': 'Engage this user with a follow-up prompt or improvement survey. Neutral users are easiest to convert to promoters.',
-            'icon': '⚠️'
-        },
-        'negative': {
-            'decision':       'Dissatisfied user — action required.',
-            'recommendation': 'Escalate to support team immediately. Address common pain points in the next app update cycle.',
-            'icon': '🔴'
-        },
-    }
-    return recs.get(label, recs['neutral'])
 
 # ── Routes ────────────────────────────────────────────────────────────────────
 @app.route('/')
 def home():
     return render_template('home.html')
 
-@app.route('/dataset')
-def dataset():
-    return render_template('dataset.html')
+
+@app.route('/findings')
+def findings():
+    return render_template('findings.html')
+
+
+@app.route('/method')
+def method():
+    return render_template('method.html')
+
 
 @app.route('/model')
 def model_page():
     return render_template('model.html')
 
+
+@app.route('/results')
+def old_results():
+    return redirect(url_for('findings'), 301)
+
+
+@app.route('/dataset')
+def old_dataset():
+    return redirect(url_for('method'), 301)
+
+
 @app.route('/analyze', methods=['GET', 'POST'])
 def analyze():
     review = request.form.get('review', '').strip()
-    app_name = request.form.get('app_name', 'Other')
     result, error, status = None, None, 200
     if model is None:
         error, status = NO_MODEL, 503
@@ -88,8 +99,8 @@ def analyze():
             status = 400
         else:
             result = predict(review)
-    return render_template('analyze.html', result=result, error=error,
-                           review=review, app_name=app_name), status
+    return render_template('analyze.html', result=result, error=error, review=review,
+                           max_chars=MAX_CHARS), status
 
 
 @app.route('/api/analyze', methods=['POST'])
@@ -106,10 +117,14 @@ def api_analyze():
     return jsonify({**predict(review.strip()), 'app_name': data.get('app_name', 'Other')})
 
 
-@app.route('/results')
-def results():
-    return render_template('results.html')
+@app.after_request
+def keep_reviews_private(response):
+    """What people type is never logged or saved here, and browsers are told not to cache it."""
+    if request.path in ('/analyze', '/api/analyze'):
+        response.headers['Cache-Control'] = 'no-store'
+    return response
+
 
 # ── Run ───────────────────────────────────────────────────────────────────────
 if __name__ == '__main__':
-    app.run(debug=True)
+    app.run()

@@ -12,7 +12,7 @@ import matplotlib.pyplot as plt
 import pandas as pd
 
 INK, MUTED, GRID, SURFACE = "#191919", "#666666", "#e6e6e6", "#ffffff"
-COLORS = {"GCash": "#257de0", "Maya": "#f47230", "Grab (all countries)": "#666666"}
+COLORS = {"GCash": "#1f4e9c", "Maya": "#1d9a86", "Grab (all countries)": "#6b6560"}
 
 
 def draw(ax, weeks, app):

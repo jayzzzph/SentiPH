@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block title %}Method | SentiPH{% endblock %}
+{% block content %}
+{% set c = site.collection %}{% set p = site.prep %}{% set a = site.audit %}
+<header class="wrap page-head">
+  <h1>Method</h1>
+  <p class="intro">Where the reviews came from, what I fixed, how I chose the model, and what this project can't tell you.</p>
+</header>
+
+<section class="wrap band prose">
+  <h2>The data</h2>
+  <p>There are two sets of Google Play reviews, used for different jobs.</p>
+  <ul>
+    <li><strong>For the findings:</strong> {{ c.final_reviews|count }} reviews of GCash, Maya and Grab. After leaving out {{ site.gap_dates }}, when Maya's reviews are missing, the findings use {{ site.used_reviews.GCash|count }} for GCash, {{ site.used_reviews.Maya|count }} for Maya and {{ site.used_reviews[site.grab_name]|count }} for Grab.</li>
+    <li><strong>For the model:</strong> an earlier set of {{ p.raw_rows|count }} reviews, cut to {{ p.final_rows|count }} after cleaning.</li>
+  </ul>
+  <p>Usernames and photos were never saved in this project, and the raw reviews are not published.</p>
+
+  <h2>Cleaning</h2>
+  <ul>
+    <li>For the model, I kept English reviews with at least three words.</li>
+    <li>I removed repeated texts <em>before</em> splitting the data, so the same review can't be used for both training and testing.</li>
+    <li>If identical texts had different ratings, I dropped all copies.</li>
+    <li>For the findings, I removed only true duplicates (same review ID). Two people writing "can't log in" are two complaints.</li>
+  </ul>
+
+  <h2>The labeling mistake I found and fixed</h2>
+  <p>The first version of this project had a step meant to clean up labels. It changed {{ a.labels_changed }} of {{ a.reviews|count }} labels to agree with VADER, a word-scoring tool. VADER was one of the models being tested, so it was partly graded on its own answers. {{ a.changed_in_original_test }} of those changes were in the test set.</p>
+  <p>I threw those labels out. Labels now come only from the star rating: 1-2 stars is negative, 3 is neutral, and 4-5 is positive. Then I rebuilt the training and test sets and retrained every model.</p>
+
+  <h2>Choosing the model</h2>
+  <p>I compared six options using only the {{ site.n_train|count }} training reviews. The winner was picked by macro-F1, which counts negative, neutral and positive equally, so a model can't look good by ignoring the small group. The {{ site.test.n_test }} test reviews were scored once, after the choice was locked.</p>
+</section>
+<section class="wrap">
+  <div class="table-scroll" tabindex="0" role="region" aria-label="Model comparison">
+  <table>
+    <caption>Model comparison (higher is better)</caption>
+    <thead><tr><th scope="col">Model</th><th scope="col">Macro-F1 when choosing</th><th scope="col">Macro-F1 on the test (95% range)</th><th scope="col">Test accuracy</th></tr></thead>
+    <tbody>
+    {% for name, r in site.cv.items() %}{% set t = site.test.models[name] %}
+      <tr{% if name == site.winner %} class="winner"{% endif %}><th scope="row">{{ name }}{% if name == site.winner %} (chosen){% endif %}</th><td>{{ r.cv_macro_f1|score }}</td><td>{{ t.macro_f1|score }} ({{ t.macro_f1_ci95[0]|score }} to {{ t.macro_f1_ci95[1]|score }})</td><td>{{ t.accuracy|pct }}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+  <p class="note">"Majority class" always guesses the most common label. The chosen model's lead over {{ site.tied|join(' and ') }} is within the margin of error, so I can't say it is truly better than them.</p>
+</section>
+
+<section class="wrap band prose">
+  <h2>Finding the complaint themes</h2>
+  <p>I wrote keyword rules in English, Tagalog and Taglish, then stopped changing them before counting. <strong>{{ site.rules_note }}</strong> Nobody has measured how often the rules are right, so the theme counts are estimates.</p>
+  <p>The 95% ranges come from resampling whole days, because reviews written on the same day are often about the same problem.</p>
+
+  <h2 id="limits">Limitations</h2>
+  <ul>
+    <li><strong>Reviewers are not all users.</strong> These are people who chose to write a review. The results don't show how common a problem is among all customers.</li>
+    <li><strong>The themes are unchecked.</strong> {{ site.apps.GCash.no_theme_pct }}% of GCash's and {{ site.apps.Maya.no_theme_pct }}% of Maya's low-star reviews matched no theme, and some matches are wrong.</li>
+    <li><strong>Dates are missing.</strong> Maya has almost no reviews from {{ site.gap_dates }}, and I don't know why.</li>
+    <li><strong>Google may not return every review.</strong> I found no sign of a cut-off, but I can't rule out sampling.</li>
+    <li><strong>Grab covers all countries.</strong> It is not a view of Philippine users.</li>
+    <li><strong>Stars are imperfect labels.</strong> Some people write a complaint and give five stars.</li>
+    <li><strong>The model doesn't work for neutral reviews.</strong> <a href="{{ url_for('model_page') }}#neutral">See the numbers</a></li>
+  </ul>
+</section>
+{% endblock %}

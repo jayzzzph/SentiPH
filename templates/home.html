@@ -1,93 +1,39 @@
 {% extends "base.html" %}
-{% block title %}SentiPH — PH App Sentiment Analyzer{% endblock %}
+{% import "_charts.html" as charts %}
+{% block title %}SentiPH: What are GCash and Maya users complaining about?{% endblock %}
 {% block content %}
-<section class="hero">
-  <div class="hero-left">
-    <div class="hero-tag">🇵🇭 CS191-2P / CS193-3P Final Project</div>
-    <h1>What do Filipinos really think about their <em>favorite apps?</em></h1>
-    <p>SentiPH reads Google Play reviews from GCash, Maya, and Grab — and automatically figures out if each review is positive, neutral, or negative.</p>
-    <div class="hero-btns">
-      <a href="/analyze" class="btn btn-primary">Try it now →</a>
-      <a href="/results" class="btn btn-outline">See the results</a>
-    </div>
+<section class="wrap lead">
+  <div class="lead-text">
+    <h1>What are GCash and Maya users complaining about?</h1>
+    <p class="finding"><strong>{{ site.getting_in_phrase|capitalize }} low-star reviews mention trouble getting in:</strong> logging in, ID checks, one-time codes or blocked accounts.</p>
+    <dl class="big-numbers">
+      {% for app, v in site.getting_in.items() %}
+      <div><dt><i class="swatch {{ charts.slug(app) }}"></i>{{ app }}</dt><dd>{{ v.pct }}%</dd></div>
+      {% endfor %}
+    </dl>
+    {% if site.getting_in_overlap %}
+    <p class="note">The 95% ranges overlap (GCash {{ site.getting_in.GCash|rng }}, Maya {{ site.getting_in.Maya|rng }}), so this doesn't show that one app is worse.</p>
+    {% endif %}
+    <p class="buttons">
+      <a class="button primary" href="{{ url_for('findings') }}">See the findings</a>
+      <a class="button" href="{{ url_for('analyze') }}">Try the analyzer</a>
+    </p>
   </div>
-  <div class="hero-right">
-    <div class="app-card">
-      <div class="app-card-name">💙 GCash</div>
-      <div class="app-card-bar"><div class="app-card-bar-fill" style="width:32%; background:#0066ff;"></div></div>
-      <div class="app-card-label">32% positive reviews</div>
-    </div>
-    <div class="app-card">
-      <div class="app-card-name">💚 Maya</div>
-      <div class="app-card-bar"><div class="app-card-bar-fill" style="width:45%; background:#00c896;"></div></div>
-      <div class="app-card-label">45% positive reviews</div>
-    </div>
-    <div class="app-card">
-      <div class="app-card-name">🟢 Grab</div>
-      <div class="app-card-bar"><div class="app-card-bar-fill" style="width:44%; background:#00b14f;"></div></div>
-      <div class="app-card-label">44% positive reviews</div>
-    </div>
-  </div>
+  {{ charts.wallet_themes(site) }}
 </section>
 
-<section class="section" style="border-top: 1px solid var(--border);">
-  <div class="section-tag">📊 By the numbers</div>
-  <h2>What we analyzed</h2>
-  <p>We collected real reviews from the Google Play Store Philippines and trained a model to understand the sentiment behind each one.</p>
-  <div class="stats">
-    <div class="stat-card">
-      <div class="num">1,497</div>
-      <div class="label">Reviews analyzed</div>
-    </div>
-    <div class="stat-card">
-      <div class="num">3</div>
-      <div class="label">Apps covered</div>
-    </div>
-    <div class="stat-card">
-      <div class="num">2</div>
-      <div class="label">AI techniques used</div>
-    </div>
-    <div class="stat-card">
-      <div class="num">81.33%</div>
-      <div class="label">Model accuracy</div>
-    </div>
-  </div>
+<section class="wrap band">
+  <h2>GCash gets a larger share of low ratings, but the gap was smaller in December</h2>
+  <p class="intro">Share of all written reviews that give 1 or 2 stars.</p>
+  {{ charts.low_stars(site) }}
 </section>
 
-<section class="section" style="border-top: 1px solid var(--border);">
-  <div class="section-tag">✨ Features</div>
-  <h2>What SentiPH can do</h2>
-  <div class="cards">
-    <div class="card">
-      <div class="card-icon">🔍</div>
-      <h3>Analyze any review</h3>
-      <p>Type or paste any app review and get an instant result — positive, neutral, or negative — with a full explanation.</p>
-    </div>
-    <div class="card">
-      <div class="card-icon">🤖</div>
-      <h3>Two AI models in one</h3>
-      <p>Uses VADER (a word-based analyzer) and Naive Bayes (a trained ML model) together for better accuracy.</p>
-    </div>
-    <div class="card">
-      <div class="card-icon">📊</div>
-      <h3>Visual charts</h3>
-      <p>See how GCash, Maya, and Grab compare side by side with easy-to-read charts and graphs.</p>
-    </div>
-    <div class="card">
-      <div class="card-icon">💡</div>
-      <h3>Get recommendations</h3>
-      <p>Every result comes with a plain-English recommendation — what the app developer should do about this review.</p>
-    </div>
-    <div class="card">
-      <div class="card-icon">🇵🇭</div>
-      <h3>Built for PH users</h3>
-      <p>Trained specifically on Filipino app reviews from the Google Play Store PH region.</p>
-    </div>
-    <div class="card">
-      <div class="card-icon">📖</div>
-      <h3>Fully explained</h3>
-      <p>Every page explains how the model works in plain language — no data science degree needed to understand it.</p>
-    </div>
+<section class="wrap band">
+  <h2>What I would do first</h2>
+  <div class="two">
+    <div class="rec"><h3>GCash</h3><p>Fix crashes and errors first. Then make failed ID and face checks say what went wrong and what to do next.</p></div>
+    <div class="rec"><h3>Maya</h3><p>Tell blocked users the reason, the next step and the expected wait, and give them a direct way to reach a person.</p></div>
   </div>
+  <p class="note">Based on {{ site.used_reviews.GCash|count }} GCash and {{ site.used_reviews.Maya|count }} Maya reviews. These are people who chose to write a review, not all users. <a href="{{ url_for('method') }}#limits">Read the limitations</a></p>
 </section>
 {% endblock %}

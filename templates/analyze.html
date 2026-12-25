@@ -1,117 +1,57 @@
 {% extends "base.html" %}
-{% block title %}Analyze — SentiPH{% endblock %}
+{% block title %}Analyzer | SentiPH{% endblock %}
 {% block content %}
-<div class="page-header">
-  <h1>🔍 Try the Analyzer</h1>
-  <p>Paste any app review below and our model will tell you if it's positive, neutral, or negative — with a full breakdown of how it decided.</p>
-</div>
+<header class="wrap page-head">
+  <h1>Try the analyzer</h1>
+  <p class="intro">Type an app review in English. The model guesses whether it sounds negative, neutral or positive.</p>
+</header>
 
-<div class="analyze-wrap">
-  <div>
-    <form method="POST" action="/analyze" class="analyze-form">
-      <div class="form-group">
-        <label for="app-name">Which app is this review for?</label>
-        <select name="app_name" id="app-name">
-          <option value="GCash" {% if app_name == 'GCash' %}selected{% endif %}>💙 GCash</option>
-          <option value="Maya"  {% if app_name == 'Maya'  %}selected{% endif %}>💚 Maya</option>
-          <option value="Grab"  {% if app_name == 'Grab'  %}selected{% endif %}>🟢 Grab</option>
-          <option value="Other" {% if app_name == 'Other' and review %}selected{% endif %}>Other</option>
-        </select>
-      </div>
-      <div class="form-group">
-        <label for="review-input">Paste the review here</label>
-        <textarea name="review" id="review-input" placeholder="e.g. The app crashes every time I try to send money. So frustrating!" maxlength="1000">{{ review }}</textarea>
-        <div class="char-count"><span id="char-count">0</span> / 1000 characters</div>
-      </div>
-      <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center; font-size:16px;">
-        Analyze this review →
-      </button>
-    </form>
+<div class="wrap analyzer">
+  <form method="POST" action="{{ url_for('analyze') }}" autocomplete="off">
+    <label for="review-input">Your review</label>
+    <textarea name="review" id="review-input" rows="6" maxlength="{{ max_chars }}" required aria-describedby="privacy count">{{ review }}</textarea>
+    <p class="note" id="count" hidden></p>
+    <p class="note" id="privacy">What you type is used once to make the guess. This site doesn't save it.</p>
+    <button type="submit" class="button primary">Analyze</button>
+    <fieldset id="samples" hidden>
+      <legend>Or fill in an example</legend>
+      <button type="button" class="button small" data-sample="It keeps crashing and I can't log in. Very frustrating.">Complaint</button>
+      <button type="button" class="button small" data-sample="Fast transfers and easy to use. I love this app!">Praise</button>
+      <button type="button" class="button small" data-sample="App is okay. Sometimes slow but works most of the time.">Mixed (hard for the model)</button>
+    </fieldset>
+  </form>
 
-    <div style="margin-top:28px;">
-      <p style="font-size:13px; font-weight:700; color:var(--text3); margin-bottom:10px; text-transform:uppercase; letter-spacing:1px;">Or try a sample 👇</p>
-      <div style="display:flex; flex-direction:column; gap:8px;">
-        <button class="sample-btn" onclick="setSample('The app is amazing! Super fast transactions and very reliable. 5 stars!')">😊 Positive review</button>
-        <button class="sample-btn" onclick="setSample('App is okay. Sometimes slow but works most of the time.')">😐 Neutral review</button>
-        <button class="sample-btn" onclick="setSample('This app is absolute garbage. It keeps crashing and I lost my money. Worst fintech app ever!')">😡 Negative review</button>
-      </div>
-    </div>
-  </div>
-
-  <div class="result-panel">
+  <div class="result">
     {% if error %}
-    <div class="error-card" role="alert"><strong>We couldn't analyze that.</strong> {{ error }}</div>
-    {% elif not result %}
-    <div class="result-empty">
-      <div class="icon">💬</div>
-      <p>Your result will show up here!</p>
-      <span>Type a review and hit Analyze</span>
-    </div>
-
+    <div class="error" role="alert"><strong>We couldn't analyze that.</strong> {{ error }}</div>
+    {% elif result %}
+    <section id="result" tabindex="-1" aria-labelledby="verdict" data-label="{{ result.label }}">
+      <h2 id="verdict">{% if result.sure_enough %}Probably {{ result.label }}{% else %}Not sure{% endif %}</h2>
+      {% if result.label == 'neutral' %}
+      <p>The model's top guess is neutral, but neutral is unreliable. On newer reviews, it was right only {{ result.tested_right_pct }}% of the time when it said this.</p>
+      {% elif result.sure_enough %}
+      <p>On newer reviews, guesses of "{{ result.label }}" with a score like this were right {{ result.tested_right_pct }}% of the time ({{ result.tested_on|count }} reviews tested).</p>
+      {% else %}
+      <p>It leans {{ result.label }}, but on newer reviews, guesses like this were right only {{ result.tested_right_pct }}% of the time ({{ result.tested_on|count }} reviews tested).</p>
+      {% endif %}
+      <h3>Model scores</h3>
+      <dl class="scores">
+        {% for label, p in result.probabilities.items() %}
+        <div><dt>{{ label|capitalize }}</dt><dd><span class="score-track" aria-hidden="true"><span style="width:{{ (100 * p)|round(1) }}%"></span></span>{{ p|pct }}</dd></div>
+        {% endfor %}
+      </dl>
+      <details>
+        <summary>See VADER's word score</summary>
+        <p>VADER gave this text {{ result.vader.compound }}, on a scale from -1 (very negative) to 1 (very positive). The model uses it along with the words themselves.</p>
+      </details>
+    </section>
     {% else %}
-    <div class="fade-in">
-      <div class="verdict-card {{ result.label }}">
-        <div class="verdict-emoji">
-          {% if result.label == 'positive' %}😊
-          {% elif result.label == 'neutral' %}😐
-          {% else %}😞{% endif %}
-        </div>
-        <div class="verdict-label {{ result.label }}">{{ result.label }}</div>
-        <div class="verdict-meta">
-          App: <strong>{{ app_name }}</strong> &bull;
-          Model score: <strong>{{ "%.1f"|format(result.confidence * 100) }}%</strong>
-        </div>
-      </div>
-
-      <div class="breakdown-card mt-16">
-        <h4>VADER — Word-based scores (one of the model's inputs)</h4>
-        {% for key, val in [('Positive', result.vader.pos), ('Neutral', result.vader.neu), ('Negative', result.vader.neg)] %}
-        <div class="score-row">
-          <span class="name">{{ key }}</span>
-          <div class="score-bar-bg">
-            <div class="score-bar" style="width:{{ val * 100 }}%;
-              background: {% if key == 'Positive' %}var(--green){% elif key == 'Neutral' %}var(--yellow){% else %}var(--red){% endif %};"></div>
-          </div>
-          <span class="score-val">{{ "%.3f"|format(val) }}</span>
-        </div>
-        {% endfor %}
-        <p style="font-size:13px; color:var(--text2); margin-top:10px;">
-          Overall VADER score: <strong>{{ result.vader.compound }}</strong> (from -1 very negative to +1 very positive)
-        </p>
-      </div>
-
-      <div class="breakdown-card mt-16">
-        <h4>Final model — Score for each sentiment</h4>
-        {% for label, prob in result.probabilities.items() %}
-        <div class="score-row">
-          <span class="name">{{ label }}</span>
-          <div class="score-bar-bg">
-            <div class="score-bar" style="width:{{ prob * 100 }}%;
-              background: {% if label == 'positive' %}var(--green){% elif label == 'neutral' %}var(--yellow){% else %}var(--red){% endif %};"></div>
-          </div>
-          <span class="score-val">{{ "%.3f"|format(prob) }}</span>
-        </div>
-        {% endfor %}
-        <p style="font-size:13px; color:var(--text2); margin-top:10px;">
-          The highest score wins. The model reads the words and VADER's scores together. It rarely gets neutral reviews right, so treat those with care.
-        </p>
-      </div>
-
-      <div class="rec-card mt-16">
-        <h4>💡 What should the developer do?</h4>
-        <div class="rec-decision">{{ result.recommendation.icon }} {{ result.recommendation.decision }}</div>
-        <div class="rec-text">{{ result.recommendation.recommendation }}</div>
-      </div>
-    </div>
+    <p class="empty">Your result will appear here.</p>
     {% endif %}
+    <p class="flag"><strong>Neutral is unreliable.</strong> The model misses most mixed or 3-star reviews and usually calls them negative or positive. It was tested on English only, so Tagalog and Taglish results may be wrong.</p>
   </div>
 </div>
 {% endblock %}
 {% block scripts %}
-<script>
-const ta = document.getElementById('review-input');
-const cc = document.getElementById('char-count');
-if (ta) { cc.textContent = ta.value.length; ta.addEventListener('input', () => cc.textContent = ta.value.length); }
-function setSample(text) { if (ta) { ta.value = text; cc.textContent = text.length; } }
-</script>
+<script src="{{ url_for('static', filename='js/analyzer.js') }}"></script>
 {% endblock %}

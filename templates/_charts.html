@@ -1,0 +1,136 @@
+{# Bars are plain HTML so text stays readable on phones. Each chart has a summary and a table. #}
+{% macro slug(app) %}{{ 'gcash' if app == 'GCash' else 'maya' if app == 'Maya' else 'grab' }}{% endmacro %}
+
+{% macro legend(apps) %}
+<p class="legend">
+  {% for app in apps %}<span><i class="swatch {{ slug(app) }}"></i>{{ app }}</span>{% endfor %}
+  <span><i class="whisker-key"></i>95% range</span>
+</p>
+{% endmacro %}
+
+{% macro bar(app, v, top, show_name=False) %}
+<div class="bar-line{% if show_name %} named{% endif %}">
+  {% if show_name %}<span class="bar-app">{{ app }}</span>{% endif %}
+  <div class="track" data-tip="{{ app }}: {{ v.pct }}% (range {{ v|rng }}%){% if v.reviews %}, {{ v.reviews|count }} reviews{% endif %}">
+    <span class="bar {{ slug(app) }}" style="width:{{ (100 * v.pct / top)|round(2) }}%"></span>
+    <span class="whisker" style="left:{{ (100 * v.low / top)|round(2) }}%;width:{{ (100 * (v.high - v.low) / top)|round(2) }}%"></span>
+    <span class="bar-value" style="left:{{ (100 * v.high / top)|round(2) }}%">{{ v.pct }}%</span>
+  </div>
+</div>
+{% endmacro %}
+
+{% macro theme_group(title, rows, top) %}
+<div class="bar-group">
+  <p class="group-title">{{ title }}</p>
+  {% for r in rows %}
+  <div class="bar-row">
+    <span class="bar-name">{{ r.name }}</span>
+    <div>{% for app, v in r['values'].items() %}{{ bar(app, v, top) }}{% endfor %}</div>
+  </div>
+  {% endfor %}
+</div>
+{% endmacro %}
+
+{% macro wallet_themes(site) %}
+{% set rows = site.rows_getting_in + site.rows_other %}
+<figure class="chart">
+  <figcaption>
+    <strong>Share of each app's 1-2 star reviews that mention each problem</strong>
+    <span>{{ site.rules_note }}</span>
+  </figcaption>
+  {{ legend(site.wallets) }}
+  <div role="img" aria-label="Bar chart comparing GCash and Maya complaints. {% for r in rows %}{{ r.name }}: GCash {{ r['values'].GCash.pct }}%, Maya {{ r['values'].Maya.pct }}%. {% endfor %}">
+    <div aria-hidden="true">
+      {{ theme_group('Trouble getting in', site.rows_getting_in, 36) }}
+      {{ theme_group('Other top complaints', site.rows_other, 36) }}
+    </div>
+  </div>
+  <p class="note">One review can mention several problems, so the bars don't add up to the total.</p>
+  <details>
+    <summary>See the numbers as a table</summary>
+    <div class="table-scroll" tabindex="0" role="region" aria-label="Complaint themes table">
+    <table>
+      <thead><tr><th scope="col">Problem</th><th scope="col">GCash reviews</th><th scope="col">GCash share (95% range)</th><th scope="col">Maya reviews</th><th scope="col">Maya share (95% range)</th></tr></thead>
+      <tbody>
+      {% for r in rows %}
+        <tr><th scope="row">{{ r.name }}</th>{% for v in r['values'].values() %}<td>{{ v.reviews|count }}</td><td>{{ v.pct }}% ({{ v|rng }})</td>{% endfor %}</tr>
+      {% endfor %}
+      </tbody>
+    </table>
+    </div>
+  </details>
+</figure>
+{% endmacro %}
+
+{% macro low_stars(site) %}
+<div class="two">
+  {% for title, block in [('Full period', site.full), ('December only', site.december)] %}
+  <figure class="chart">
+    <figcaption><strong>{{ title }}</strong><span>{{ block.dates }}</span></figcaption>
+    <div role="img" aria-label="{{ title }}: GCash {{ block.apps.GCash.pct }}%, Maya {{ block.apps.Maya.pct }}% of reviews give 1 or 2 stars.">
+      <div aria-hidden="true">{% for app, v in block.apps.items() %}{{ bar(app, v, 64, True) }}{% endfor %}</div>
+    </div>
+    <p class="gap-line"><strong>{{ block.gap.points }}-point gap</strong> (95% range {{ block.gap|rng }})</p>
+  </figure>
+  {% endfor %}
+</div>
+{% endmacro %}
+
+{% macro trend_svg(t, size, gap_dates) %}
+<svg class="trend {{ size }}" viewBox="0 0 {{ t.width }} {{ t.height }}" aria-hidden="true" focusable="false">
+  <rect class="gap" x="{{ t.gap.x }}" y="{{ t.top }}" width="{{ t.gap.end - t.gap.x }}" height="{{ t.bottom - t.top }}"/>
+  {% for g in t.grid %}<line class="grid" x1="{{ t.left }}" x2="{{ t.right }}" y1="{{ g.y }}" y2="{{ g.y }}"/><text x="{{ t.left - 8 }}" y="{{ g.y + 4 }}" text-anchor="end">{{ g.label }}</text>{% endfor %}
+  {% for k in t.ticks %}<text x="{{ k.x }}" y="{{ t.height - 8 }}">{{ k.label }}</text>{% endfor %}
+  <text class="gap-text" x="{{ (t.gap.x + t.gap.end) / 2 }}" y="{{ t.bottom - 24 }}" text-anchor="middle">Left</text>
+  <text class="gap-text" x="{{ (t.gap.x + t.gap.end) / 2 }}" y="{{ t.bottom - 9 }}" text-anchor="middle">out</text>
+  {% for l in t.lines %}
+  <g class="{{ slug(l.app) }}">
+    {% for r in l.runs %}<polygon points="{{ r.band }}"/><polyline points="{{ r.line }}"/>{% endfor %}
+    {% for r in l.runs %}{% for p in r.points %}<circle class="dot" cx="{{ p.x }}" cy="{{ p.y }}" r="4.5"/><circle class="hit" cx="{{ p.x }}" cy="{{ p.y }}" r="14" data-tip="{{ p.tip }}"/>{% endfor %}{% endfor %}
+    <text class="end" x="{{ l.end.x + 10 }}" y="{{ l.end.y + 4 }}">{{ l.short }} {{ l.last_pct|round|int }}%</text>
+  </g>
+  {% endfor %}
+</svg>
+{% endmacro %}
+
+{% macro trend(site, charts, apps, title) %}
+<figure class="chart">
+  <figcaption><strong>{{ title }}</strong><span>Share of reviews giving 1 or 2 stars, by week. Shaded bands show the 95% range.</span></figcaption>
+  <div role="img" aria-label="Line chart with a gap from {{ site.gap_dates }}. {% for app in apps %}{{ app }} starts at {{ site.weeks[0].apps[app].pct }}% and ends at {{ site.weeks[-1].apps[app].pct }}%. {% endfor %}">
+    {{ trend_svg(charts.wide, 'wide', site.gap_dates) }}
+    {{ trend_svg(charts.narrow, 'narrow', site.gap_dates) }}
+  </div>
+  <p class="note">{{ site.gap_dates }} is left out for every app because almost no Maya reviews are available for those dates. The reason is unknown. The last point covers {{ site.last_week }}.</p>
+  <details>
+    <summary>See the numbers as a table</summary>
+    <div class="table-scroll" tabindex="0" role="region" aria-label="{{ title }} table">
+    <table>
+      <thead><tr><th scope="col">Week starting</th>{% for app in apps %}<th scope="col">{{ app }} (95% range)</th><th scope="col">{{ app }} reviews</th>{% endfor %}</tr></thead>
+      <tbody>
+      {% for w in site.weeks %}
+        <tr><th scope="row">{{ w.start }}</th>
+        {% if w.missing %}<td colspan="{{ 2 * apps|length }}">Left out: Maya data missing</td>
+        {% else %}{% for app in apps %}<td>{{ w.apps[app].pct }}% ({{ w.apps[app]|rng }})</td><td>{{ w.apps[app].reviews|count }}</td>{% endfor %}{% endif %}</tr>
+      {% endfor %}
+      </tbody>
+    </table>
+    </div>
+  </details>
+</figure>
+{% endmacro %}
+
+{% macro theme_table(app, data) %}
+<div class="table-scroll" tabindex="0" role="region" aria-label="Top complaints for {{ app }}">
+<table class="themes" role="table">
+  <caption>{{ app }}: top {{ data.top5|length }} complaints in {{ data.low_star_reviews|count }} low-star reviews</caption>
+  <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Problem</th><th scope="col" role="columnheader">Reviews</th><th scope="col" role="columnheader">Share (95% range)</th><th scope="col" role="columnheader">Examples (paraphrased)</th></tr></thead>
+  <tbody>
+  {% for code in data.top5 %}{% set t = data.by_code[code] %}
+    <tr role="row"><th scope="row" role="rowheader">{{ t.name }}</th><td role="cell">{{ t.reviews|count }}</td><td role="cell">{{ t.pct }}% ({{ t|rng }})</td>
+    <td role="cell">{% for e in t.examples %}<p>{{ e }}</p>{% endfor %}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+<p class="note">{{ data.no_theme_pct }}% of {{ app }}'s low-star reviews matched no theme.</p>
+{% endmacro %}

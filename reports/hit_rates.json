@@ -1,0 +1,124 @@
+{
+  "note": "Share of predictions that matched the star rating, on the newer English reviews.",
+  "bands": [
+    {
+      "label": "negative",
+      "score_from": 0,
+      "score_to": 0.5,
+      "reviews": 330,
+      "right_pct": 71.2
+    },
+    {
+      "label": "negative",
+      "score_from": 0.5,
+      "score_to": 0.6,
+      "reviews": 505,
+      "right_pct": 72.5
+    },
+    {
+      "label": "negative",
+      "score_from": 0.6,
+      "score_to": 0.7,
+      "reviews": 604,
+      "right_pct": 77.6
+    },
+    {
+      "label": "negative",
+      "score_from": 0.7,
+      "score_to": 0.8,
+      "reviews": 790,
+      "right_pct": 81.6
+    },
+    {
+      "label": "negative",
+      "score_from": 0.8,
+      "score_to": 0.9,
+      "reviews": 1006,
+      "right_pct": 88.0
+    },
+    {
+      "label": "negative",
+      "score_from": 0.9,
+      "score_to": 1,
+      "reviews": 1088,
+      "right_pct": 94.4
+    },
+    {
+      "label": "neutral",
+      "score_from": 0,
+      "score_to": 0.5,
+      "reviews": 126,
+      "right_pct": 10.3
+    },
+    {
+      "label": "neutral",
+      "score_from": 0.5,
+      "score_to": 0.6,
+      "reviews": 95,
+      "right_pct": 6.3
+    },
+    {
+      "label": "neutral",
+      "score_from": 0.6,
+      "score_to": 0.7,
+      "reviews": 56,
+      "right_pct": 16.1
+    },
+    {
+      "label": "neutral",
+      "score_from": 0.7,
+      "score_to": 0.8,
+      "reviews": 29,
+      "right_pct": 6.9
+    },
+    {
+      "label": "neutral",
+      "score_from": 0.8,
+      "score_to": 0.9,
+      "reviews": 7,
+      "right_pct": 14.3
+    },
+    {
+      "label": "positive",
+      "score_from": 0,
+      "score_to": 0.5,
+      "reviews": 195,
+      "right_pct": 34.9
+    },
+    {
+      "label": "positive",
+      "score_from": 0.5,
+      "score_to": 0.6,
+      "reviews": 216,
+      "right_pct": 44.4
+    },
+    {
+      "label": "positive",
+      "score_from": 0.6,
+      "score_to": 0.7,
+      "reviews": 211,
+      "right_pct": 65.9
+    },
+    {
+      "label": "positive",
+      "score_from": 0.7,
+      "score_to": 0.8,
+      "reviews": 226,
+      "right_pct": 78.8
+    },
+    {
+      "label": "positive",
+      "score_from": 0.8,
+      "score_to": 0.9,
+      "reviews": 356,
+      "right_pct": 90.7
+    },
+    {
+      "label": "positive",
+      "score_from": 0.9,
+      "score_to": 1,
+      "reviews": 1062,
+      "right_pct": 97.1
+    }
+  ]
+}
