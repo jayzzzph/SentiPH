@@ -2,6 +2,7 @@
 
     python make_label_sample.py pick     choose the reviews (done BEFORE writing theme rules)
     python make_label_sample.py write    write the blank CSV with personal details removed
+    python make_label_sample.py subset   cut the work to 50 random reviews from the 100
 
 The rules are written without looking at these 100, so the agreement score is honest.
 """
@@ -16,6 +17,9 @@ SEED = 2026
 SIZES = {"GCash": 40, "Maya": 40, "Grab (all countries)": 20}
 IDS = Path("data/labeling/sample_ids.csv")
 SHEET = Path("data/labeling/reviews_to_label.csv")
+SUBSET = Path("data/labeling/subset.csv")
+SUBSET_SIZES = {"GCash": 20, "Maya": 20, "Grab (all countries)": 10}
+PRACTICE = [1, 2]  # labeled while trying the page; shown, but not part of the 50
 
 
 def low_star_reviews():
@@ -46,5 +50,19 @@ def write():
     print("Wrote", SHEET, len(sheet), "rows")
 
 
+def subset():
+    """Random draw by app and seed only. The theme rules are never loaded here."""
+    if SUBSET.exists():
+        sys.exit("The 50 are already picked. Drawing again would let someone choose the result.")
+    sheet = pd.read_csv(SHEET, usecols=["number", "app"])
+    pool = sheet[~sheet["number"].isin(PRACTICE)]
+    picked = pd.concat([pool[pool["app"] == app].sample(n, random_state=SEED)
+                        for app, n in SUBSET_SIZES.items()])
+    numbers = sorted(picked["number"])
+    pd.DataFrame({"number": PRACTICE + numbers,
+                  "practice": ["yes"] * len(PRACTICE) + ["no"] * len(numbers)}).to_csv(SUBSET, index=False)
+    print("Picked", len(numbers), picked["app"].value_counts().to_dict())
+
+
 if __name__ == "__main__":
-    {"pick": pick, "write": write}[sys.argv[1]]()
+    {"pick": pick, "write": write, "subset": subset}[sys.argv[1]]()
